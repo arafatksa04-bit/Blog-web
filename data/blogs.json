@@ -1,0 +1,480 @@
+[
+  {
+    "id": "post-awesome-decentralized-systems",
+    "title": "Awesome Decentralized Systems: The Curated Compendium",
+    "slug": "awesome-decentralized-systems",
+    "excerpt": "Explore the top curated open-source libraries, platforms, guides, and tools for Decentralized Systems compiled by the open source community.",
+    "content": "# Awesome Decentralized Systems\n\nA community-driven curation of remarkable tools, libraries, frameworks, and resources for **Decentralized Systems**, sourced directly from the open-source `sindresorhus/awesome` repository.\n\n---\n\n\n- [Bitcoin](https://github.com/igorbarinov/awesome-bitcoin#readme) - Services and tools for Bitcoin software developers.\n- [Ripple](https://github.com/vhpoet/awesome-ripple#readme) - Open source distributed settlement network.\n- [Non-Financial Blockchain](https://github.com/machinomy/awesome-non-financial-blockchain#readme) - Applications of Blockchain beyond finance.\n- [Mastodon](https://github.com/hyperupcall/awesome-mastodon#readme) - Open source decentralized microblogging network.\n- [Ethereum](https://github.com/ttumiel/Awesome-Ethereum#readme) - Distributed computing platform for smart contract development.\n- [Blockchain AI](https://github.com/steven2358/awesome-blockchain-ai#readme) - AI and machine-learning projects built on Blockchain.\n- [EOSIO](https://github.com/DanailMinchev/awesome-eosio#readme) - A decentralized operating system supporting industrial-scale apps.\n- [Corda](https://github.com/chainstack/awesome-corda#readme) - Open source Blockchain platform designed for business.\n- [Waves](https://github.com/msmolyakov/awesome-waves#readme) - Open source Blockchain platform and development toolset for Web 3.0 apps and decentralized solutions.\n- [Substrate](https://github.com/substrate-developer-hub/awesome-substrate#readme) - Framework for writing scalable, upgradeable blockchains in Rust.\n- [Golem](https://github.com/golemfactory/awesome-golem#readme) - Open source peer-to-peer marketplace for computing resources.\n- [Stacks](https://github.com/friedger/awesome-stacks-chain#readme) - A smart contract platform secured by Bitcoin.\n- [Algorand](https://github.com/aorumbayev/awesome-algorand#readme) - An open-source, proof of stake Blockchain and smart contract computing platform.\n- [ZeroNet](https://github.com/zolagonano/awesome-zeronet#readme) - A decentralized web-like network of peer-to-peer users.\n- [Cosmos SDK](https://github.com/cosmos/awesome-cosmos#readme) - Modular framework for building app-specific blockchains in Go.\n- [Tor](https://github.com/polycarbohydrate/awesome-tor#readme) - A free overlay network for enabling anonymous communication.\n- [ATProto](https://github.com/atblueprints/awesome-atproto#readme) - Open, decentralized network for building social apps.\n",
+    "category": "Technology",
+    "tags": [
+      "Awesome",
+      "OpenSource",
+      "DecentralizedSystems",
+      "GitHub"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=80",
+    "author": {
+      "name": "Sindre Sorhus & Community",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "role": "Open Source Maintainers"
+    },
+    "publishedAt": "2026-11-10T01:21:52.333Z",
+    "status": "published",
+    "readingTime": "2 min read",
+    "views": 724,
+    "likes": 237,
+    "comments": [],
+    "skillLevel": "Advanced"
+  },
+  {
+    "id": "post-awesome-security",
+    "title": "Awesome Security: The Curated Compendium",
+    "slug": "awesome-security",
+    "excerpt": "Explore the top curated open-source libraries, platforms, guides, and tools for Security compiled by the open source community.",
+    "content": "# Awesome Security\n\nA community-driven curation of remarkable tools, libraries, frameworks, and resources for **Security**, sourced directly from the open-source `sindresorhus/awesome` repository.\n\n---\n\n\n- [Application Security](https://github.com/paragonie/awesome-appsec#readme)\n- [Security](https://github.com/sbilly/awesome-security#readme)\n- [CTF](https://github.com/apsdehal/awesome-ctf#readme) - Capture The Flag.\n- [Cyber Security University](https://github.com/brootware/awesome-cyber-security-university#readme) - Free educational resources that focus on learning by doing.\n- [Malware Analysis](https://github.com/rshipp/awesome-malware-analysis#readme)\n- [Android Security](https://github.com/ashishb/android-security-awesome#readme)\n- [Hacking](https://github.com/carpedm20/awesome-hacking#readme)\n- [Hacking Spots](https://github.com/daviddias/awesome-hacking-locations#readme)\n- [Honeypots](https://github.com/paralax/awesome-honeypots#readme) - Deception trap, designed to entice an attacker into attempting to compromise the information systems in an organization.\n- [Incident Response](https://github.com/meirwah/awesome-incident-response#readme)\n- [Vehicle Security and Car Hacking](https://github.com/jaredthecoder/awesome-vehicle-security#readme)\n- [Web Security](https://github.com/qazbnm456/awesome-web-security#readme) - Security of web apps & services.\n- [Lockpicking](https://github.com/fabacab/awesome-lockpicking#readme) - The art of unlocking a lock by manipulating its components without the key.\n- [Cybersecurity Blue Team](https://github.com/fabacab/awesome-cybersecurity-blueteam#readme) - Groups of individuals who identify security flaws in information technology systems.\n- [Fuzzing](https://github.com/cpuu/awesome-fuzzing#readme) - Automated software testing technique that involves feeding pseudo-randomly generated input data.\n- [Embedded and IoT Security](https://github.com/fkie-cad/awesome-embedded-and-iot-security#readme)\n- [GDPR](https://github.com/bakke92/awesome-gdpr#readme) - Regulation on data protection and privacy for all individuals within EU.\n- [DevSecOps](https://github.com/TaptuIT/awesome-devsecops#readme) - Integration of security practices into [DevOps](https://en.wikipedia.org/wiki/DevOps).\n- [Executable Packing](https://github.com/dhondta/awesome-executable-packing#readme) - Packing and unpacking executable formats.\n- [Malware Persistence](https://github.com/Karneades/awesome-malware-persistence#readme) - Techniques that adversaries use to keep access to systems across restarts.\n- [EVM Security](https://github.com/kareniel/awesome-evm-security#readme) - Understanding the Ethereum Virtual Machine security ecosystem.\n- [Password Cracking](https://github.com/n0kovo/awesome-password-cracking#readme) - The process of recovering passwords from data that has been stored in or transmitted by a system in scrambled form.\n- [Security Card Games](https://github.com/Karneades/awesome-security-card-games#readme) - Train your skills and discuss various security topics.\n- [Suricata](https://github.com/satta/awesome-suricata#readme) - Intrusion detection/prevention system and network security monitoring engine.\n- [Prompt Injection](https://github.com/FonduAI/awesome-prompt-injection#readme) - A type of vulnerability that specifically targets machine learning models.\n- [Detection Engineering](https://github.com/infosecB/awesome-detection-engineering#readme) - Design, build, and operate detective cybersecurity controls.\n- [Annual Security Reports](https://github.com/jacobdjwilson/awesome-annual-security-reports#readme) - Exploring cybersecurity trends, insights, and challenges.\n- [CI/CD Attacks](https://github.com/TupleType/awesome-cicd-attacks#readme) - Offensive research of systems and processes related to developing and deploying code.\n- [OpenID Connect](https://github.com/cerberauth/awesome-openid-connect#readme) - Identity standard and authentication protocol built on OAuth 2.0 for user identity assertion.\n",
+    "category": "Technology",
+    "tags": [
+      "Awesome",
+      "OpenSource",
+      "Security",
+      "GitHub"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
+    "author": {
+      "name": "Sindre Sorhus & Community",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "role": "Open Source Maintainers"
+    },
+    "publishedAt": "2026-11-17T11:51:18.981Z",
+    "status": "published",
+    "readingTime": "2 min read",
+    "views": 1859,
+    "likes": 87,
+    "comments": [],
+    "skillLevel": "Advanced"
+  },
+  {
+    "id": "post-awesome-databases",
+    "title": "Awesome Databases: The Curated Compendium",
+    "slug": "awesome-databases",
+    "excerpt": "Explore the top curated open-source libraries, platforms, guides, and tools for Databases compiled by the open source community.",
+    "content": "# Awesome Databases\n\nA community-driven curation of remarkable tools, libraries, frameworks, and resources for **Databases**, sourced directly from the open-source `sindresorhus/awesome` repository.\n\n---\n\n\n- [Database](https://github.com/numetriclabz/awesome-db#readme)\n- [MySQL](https://github.com/shlomi-noach/awesome-mysql#readme)\n- [SQLAlchemy](https://github.com/dahlia/awesome-sqlalchemy#readme)\n- [InfluxDB](https://github.com/mark-rushakoff/awesome-influxdb#readme)\n- [Neo4j](https://github.com/neueda/awesome-neo4j#readme)\n- [MongoDB](https://github.com/ramnes/awesome-mongodb#readme) - NoSQL database.\n- [RethinkDB](https://github.com/d3viant0ne/awesome-rethinkdb#readme)\n- [TinkerPop](https://github.com/mohataher/awesome-tinkerpop#readme) - Graph computing framework.\n- [PostgreSQL](https://github.com/dhamaniasad/awesome-postgres#readme) - Object-relational database.\n- [CouchDB](https://github.com/quangv/awesome-couchdb#readme) - Document-oriented NoSQL database.\n- [HBase](https://github.com/rayokota/awesome-hbase#readme) - Distributed, scalable, big data store.\n- [NoSQL Guides](https://github.com/erictleung/awesome-nosql-guides#readme) - Help on using non-relational, distributed, open-source, and horizontally scalable databases.\n- [Database Tools](https://github.com/mgramin/awesome-db-tools#readme) - Everything that makes working with databases easier.\n- [TypeDB](https://github.com/vaticle/typedb-awesome#readme) - Logical database to organize large and complex networks of data as one body of knowledge.\n- [Supabase](https://github.com/lyqht/awesome-supabase#readme) - An open-source alternative to Firebase.\n- [PocketBase](https://github.com/benallfree/awesome-pocketbase#readme) - An open-source, Go-based backend in one file.\n- [Neon](https://github.com/tyaga001/awesome-neon#readme) - An open-source alternative to AWS Aurora.\n",
+    "category": "Technology",
+    "tags": [
+      "Awesome",
+      "OpenSource",
+      "Databases",
+      "GitHub"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1200&q=80",
+    "author": {
+      "name": "Sindre Sorhus & Community",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "role": "Open Source Maintainers"
+    },
+    "publishedAt": "2026-11-13T08:30:11.580Z",
+    "status": "published",
+    "readingTime": "2 min read",
+    "views": 1960,
+    "likes": 204,
+    "comments": [],
+    "skillLevel": "Intermediate"
+  },
+  {
+    "id": "post-awesome-development-environment",
+    "title": "Awesome Development Environment: The Curated Compendium",
+    "slug": "awesome-development-environment",
+    "excerpt": "Explore the top curated open-source libraries, platforms, guides, and tools for Development Environment compiled by the open source community.",
+    "content": "# Awesome Development Environment\n\nA community-driven curation of remarkable tools, libraries, frameworks, and resources for **Development Environment**, sourced directly from the open-source `sindresorhus/awesome` repository.\n\n---\n\n\n- [Quick Look Plugins](https://github.com/sindresorhus/quick-look-plugins#readme) - For macOS.\n- [Dev Env](https://github.com/jondot/awesome-devenv#readme)\n- [Dotfiles](https://github.com/webpro/awesome-dotfiles#readme)\n- [Shell](https://github.com/alebcay/awesome-shell#readme)\n- [Fish](https://github.com/jorgebucaran/awsm.fish#readme) - User-friendly shell.\n- [Command-Line Apps](https://github.com/agarrharr/awesome-cli-apps#readme)\n- [ZSH Plugins](https://github.com/unixorn/awesome-zsh-plugins#readme)\n- [GitHub](https://github.com/phillipadsmith/awesome-github#readme) - Hosting service for Git repositories.\n\t- [Browser Extensions](https://github.com/stefanbuck/awesome-browser-extensions-for-github#readme)\n\t- [Cheat Sheet](https://github.com/tiimgreen/github-cheat-sheet#readme)\n\t- [Pinned Gists](https://github.com/matchai/awesome-pinned-gists#readme) - Dynamic pinned gists for your GitHub profile.\n- [Git Cheat Sheet & Git Flow](https://github.com/arslanbilal/git-cheat-sheet#readme)\n- [Git Tips](https://github.com/git-tips/tips#readme)\n- [Git Add-ons](https://github.com/stevemao/awesome-git-addons#readme) - Enhance the `git` CLI.\n- [Git Hooks](https://github.com/compscilauren/awesome-git-hooks#readme) - Scripts for automating tasks during `git` workflows.\n- [SSH](https://github.com/moul/awesome-ssh#readme)\n- [FOSS for Developers](https://github.com/tvvocold/FOSS-for-Dev#readme)\n- [Hyper](https://github.com/bnb/awesome-hyper#readme) - Cross-platform terminal app built on web technologies.\n- [Terminals Are Sexy](https://github.com/k4m4/terminals-are-sexy#readme)\n- [GitHub Actions](https://github.com/sdras/awesome-actions#readme) - Create tasks to automate your workflow and share them with others on GitHub.\n- [WezTerm](https://github.com/michaelbrusegard/awesome-wezterm#readme) - Powerful cross-platform terminal emulator.\n",
+    "category": "Productivity",
+    "tags": [
+      "Awesome",
+      "OpenSource",
+      "DevelopmentEnvironment",
+      "GitHub"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+    "author": {
+      "name": "Sindre Sorhus & Community",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "role": "Open Source Maintainers"
+    },
+    "publishedAt": "2026-11-16T00:24:40.676Z",
+    "status": "published",
+    "readingTime": "2 min read",
+    "views": 2446,
+    "likes": 340,
+    "comments": [],
+    "skillLevel": "Intermediate"
+  },
+  {
+    "id": "post-awesome-gaming",
+    "title": "Awesome Gaming: The Curated Compendium",
+    "slug": "awesome-gaming",
+    "excerpt": "Explore the top curated open-source libraries, platforms, guides, and tools for Gaming compiled by the open source community.",
+    "content": "# Awesome Gaming\n\nA community-driven curation of remarkable tools, libraries, frameworks, and resources for **Gaming**, sourced directly from the open-source `sindresorhus/awesome` repository.\n\n---\n\n\n- [Game Development](https://github.com/ellisonleao/magictools#readme)\n- [Game Talks](https://github.com/hzoo/awesome-gametalks#readme)\n- [Godot](https://github.com/godotengine/awesome-godot#readme) - Game engine.\n- [Open Source Games](https://github.com/michelpereira/awesome-open-source-games#readme)\n- [Chess](https://github.com/hkirat/awesome-chess#readme)\n- [LÖVE](https://github.com/love2d-community/awesome-love2d#readme) - Game engine.\n- [PICO-8](https://github.com/pico-8/awesome-PICO-8#readme) - Fantasy console.\n- [Game Boy Development](https://github.com/gbdev/awesome-gbdev#readme)\n- [Construct 2](https://github.com/ConstructCommunity/awesome-construct#readme) - Game engine.\n- [Gideros](https://github.com/stetso/awesome-gideros#readme) - Game engine.\n- [Minecraft](https://github.com/bs-community/awesome-minecraft#readme) - Sandbox video game.\n- [ComputerCraft](https://github.com/tomodachi94/awesome-computercraft#readme) - Minecraft mod that adds programmable computers.\n- [Game Datasets](https://github.com/leomaurodesenv/game-datasets#readme) - Materials and datasets for Artificial Intelligence in games.\n- [Haxe Game Development](https://github.com/Dvergar/awesome-haxe-gamedev#readme) - A high-level strongly typed programming language used to produce cross-platform native code.\n- [libGDX](https://github.com/rafaskb/awesome-libgdx#readme) - Java game framework.\n- [PlayCanvas](https://github.com/playcanvas/awesome-playcanvas#readme) - Game engine.\n- [Game Remakes](https://github.com/radek-sprta/awesome-game-remakes#readme) - Actively maintained open-source game remakes.\n- [Flame](https://github.com/flame-engine/awesome-flame#readme) - Game engine for Flutter.\n- [Discord Communities](https://github.com/mhxion/awesome-discord-communities#readme) - Chat with friends and communities.\n- [CHIP-8](https://github.com/tobiasvl/awesome-chip-8#readme) - Virtual computer game machine from the 70s.\n- [Games of Coding](https://github.com/michelpereira/awesome-games-of-coding#readme) - Learn a programming language by making games.\n- [Esports](https://github.com/strift/awesome-esports#readme) - Video games played as a sport.\n- [Learn Gamedev](https://github.com/notpresident35/awesome-learn-gamedev#readme) - The craft of video game creation.\n- [Game Engine Development](https://github.com/stevinz/awesome-game-engine-dev#readme) - Building software to speed up game creation.\n- [GameMaker](https://github.com/bytecauldron/awesome-gamemaker#readme) - Game engine.\n- [Game Production](https://github.com/vhladiienko/awesome-game-production#readme) - Leading the process of designing, developing, testing and distributing a video game from concept to release.\n- [Babylon.js](https://github.com/Symbitic/awesome-babylonjs#readme) - Game engine for cross-platform web and native game development.\n- [Roblox](https://github.com/awesome-roblox/awesome-roblox#readme) - Immersive platform for hosting millions of diverse experiences.\n",
+    "category": "Lifestyle",
+    "tags": [
+      "Awesome",
+      "OpenSource",
+      "Gaming",
+      "GitHub"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80",
+    "author": {
+      "name": "Sindre Sorhus & Community",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "role": "Open Source Maintainers"
+    },
+    "publishedAt": "2026-11-15T23:45:42.819Z",
+    "status": "published",
+    "readingTime": "2 min read",
+    "views": 3014,
+    "likes": 127,
+    "comments": [],
+    "skillLevel": "Intermediate"
+  },
+  {
+    "id": "post-awesome-computer-science",
+    "title": "Awesome Computer Science: The Curated Compendium",
+    "slug": "awesome-computer-science",
+    "excerpt": "Explore the top curated open-source libraries, platforms, guides, and tools for Computer Science compiled by the open source community.",
+    "content": "# Awesome Computer Science\n\nA community-driven curation of remarkable tools, libraries, frameworks, and resources for **Computer Science**, sourced directly from the open-source `sindresorhus/awesome` repository.\n\n---\n\n\n- [University Courses](https://github.com/prakhar1989/awesome-courses#readme)\n- [Data Science](https://github.com/academic/awesome-datascience#readme)\n\t- [Tutorials](https://github.com/siboehm/awesome-learn-datascience#readme)\n- [Machine Learning](https://github.com/josephmisiti/awesome-machine-learning#readme)\n\t- [Tutorials](https://github.com/ujjwalkarn/Machine-Learning-Tutorials#readme)\n\t- [ML with Ruby](https://github.com/arbox/machine-learning-with-ruby#readme) - Learning, implementing, and applying Machine Learning using Ruby.\n\t- [Core ML Models](https://github.com/likedan/Awesome-CoreML-Models#readme) - Models for Apple's machine learning framework.\n\t- [H2O](https://github.com/h2oai/awesome-h2o#readme) - Open source distributed machine learning platform written in Java with APIs in R, Python, and Scala.\n\t- [Software Engineering for Machine Learning](https://github.com/SE-ML/awesome-seml#readme) - From experiment to production-level machine learning.\n\t- [AI in Finance](https://github.com/georgezouq/awesome-ai-in-finance#readme) - Solving problems in finance with machine learning.\n\t- [JAX](https://github.com/n2cholas/awesome-jax#readme) - Automatic differentiation and XLA compilation brought together for high-performance machine learning research.\n\t- [XAI](https://github.com/altamiracorp/awesome-xai#readme) - Providing insight, explanations, and interpretability to machine learning methods.\n- [Speech and Natural Language Processing](https://github.com/edobashira/speech-language-processing#readme)\n\t- [Spanish](https://github.com/dav009/awesome-spanish-nlp#readme)\n\t- [NLP with Ruby](https://github.com/arbox/nlp-with-ruby#readme)\n\t- [Question Answering](https://github.com/seriousran/awesome-qa#readme) - The science of asking and answering in natural language with a machine.\n\t- [Natural Language Generation](https://github.com/accelerated-text/awesome-nlg#readme) - Generation of text used in data-to-text, conversational agents, and narrative generation applications.\n- [Linguistics](https://github.com/theimpossibleastronaut/awesome-linguistics#readme)\n- [Cryptography](https://github.com/sobolevn/awesome-cryptography#readme)\n\t- [Papers](https://github.com/pFarb/awesome-crypto-papers#readme) - Theory basics for using cryptography by non-cryptographers.\n- [Computer Vision](https://github.com/jbhuang0604/awesome-computer-vision#readme)\n- [Deep Learning](https://github.com/ChristosChristofidis/awesome-deep-learning#readme) - Neural networks.\n\t- [TensorFlow](https://github.com/jtoy/awesome-tensorflow#readme) - Library for machine intelligence.\n\t- [TensorFlow.js](https://github.com/aaronhma/awesome-tensorflow-js#readme) - WebGL-accelerated machine learning JavaScript library for training and deploying models.\n\t- [TensorFlow Lite](https://github.com/margaretmz/awesome-tensorflow-lite#readme) - Framework that optimizes TensorFlow models for on-device machine learning.\n\t- [Papers](https://github.com/terryum/awesome-deep-learning-papers#readme) - The most cited deep learning papers.\n\t- [Education](https://github.com/guillaume-chevalier/awesome-deep-learning-resources#readme)\n- [Deep Vision](https://github.com/kjw0612/awesome-deep-vision#readme)\n- [Open Source Society University](https://github.com/ossu/computer-science#readme)\n- [Functional Programming](https://github.com/lucasviola/awesome-functional-programming#readme)\n- [Empirical Software Engineering](https://github.com/dspinellis/awesome-msr#readme) - Evidence-based research on software systems.\n- [Static Analysis & Code Quality](https://github.com/analysis-tools-dev/static-analysis#readme)\n- [Information Retrieval](https://github.com/harpribot/awesome-information-retrieval#readme) - Learn to develop your own search engine.\n- [Quantum Computing](https://github.com/desireevl/awesome-quantum-computing#readme) - Computing that utilizes quantum mechanics and qubits on quantum computers.\n- [Theoretical Computer Science](https://github.com/mostafatouny/awesome-theoretical-computer-science#readme) - The interplay of computer science and pure mathematics, distinguished by its emphasis on mathematical rigour and technique.\n- [Conversational AI](https://github.com/jyguyomarch/awesome-conversational-ai#readme) - Build awesome chatbots and digital assistants.\n- [Generative AI](https://github.com/steven2358/awesome-generative-ai#readme) - Automatically generates a wide range of unique content in text, image, and audio format.\n- [Position-Based Quantum Cryptography](https://github.com/Renaller/awesome-position-based-quantum-cryptography#readme) - Theory on quantum cryptography that utilizes special relativistic constraints to achieve quantum-security under certain conditions.\n",
+    "category": "Technology",
+    "tags": [
+      "Awesome",
+      "OpenSource",
+      "ComputerScience",
+      "GitHub"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+    "author": {
+      "name": "Sindre Sorhus & Community",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "role": "Open Source Maintainers"
+    },
+    "publishedAt": "2026-11-10T01:44:48.990Z",
+    "status": "published",
+    "readingTime": "2 min read",
+    "views": 2180,
+    "likes": 99,
+    "comments": [],
+    "skillLevel": "Advanced"
+  },
+  {
+    "id": "post-awesome-back-end-development",
+    "title": "Awesome Back-End Development: The Curated Compendium",
+    "slug": "awesome-back-end-development",
+    "excerpt": "Explore the top curated open-source libraries, platforms, guides, and tools for Back-End Development compiled by the open source community.",
+    "content": "# Awesome Back-End Development\n\nA community-driven curation of remarkable tools, libraries, frameworks, and resources for **Back-End Development**, sourced directly from the open-source `sindresorhus/awesome` repository.\n\n---\n\n\n- [Flask](https://github.com/mjhea0/awesome-flask#readme) - Python framework.\n- [Docker](https://github.com/veggiemonk/awesome-docker#readme)\n- [Vagrant](https://github.com/iJackUA/awesome-vagrant#readme) - Automation virtual machine environment.\n- [Pyramid](https://github.com/uralbash/awesome-pyramid#readme) - Python framework.\n- [Play1 Framework](https://github.com/PerfectCarl/awesome-play1#readme)\n- [CakePHP](https://github.com/friendsofcake/awesome-cakephp#readme) - PHP framework.\n- [Symfony](https://github.com/sitepoint-editors/awesome-symfony#readme) - PHP framework.\n\t- [Education](https://github.com/pehapkari/awesome-symfony-education#readme)\n- [Laravel](https://github.com/chiraggude/awesome-laravel#readme) - PHP framework.\n\t- [Education](https://github.com/fukuball/Awesome-Laravel-Education#readme)\n- [Rails](https://github.com/gramantin/awesome-rails#readme) - Web app framework for Ruby.\n\t- [Gems](https://github.com/hothero/awesome-rails-gem#readme) - Packages.\n- [Phalcon](https://github.com/phalcon/awesome-phalcon#readme) - PHP framework.\n- [Useful `.htaccess` Snippets](https://github.com/phanan/htaccess#readme)\n- [nginx](https://github.com/fcambus/nginx-resources#readme) - Web server.\n- [Dropwizard](https://github.com/stve/awesome-dropwizard#readme) - Java framework.\n- [Kubernetes](https://github.com/ramitsurana/awesome-kubernetes#readme) - Open-source platform that automates Linux container operations.\n- [Lumen](https://github.com/unicodeveloper/awesome-lumen#readme) - PHP micro-framework.\n- [Serverless Framework](https://github.com/pmuens/awesome-serverless#readme) - Serverless computing and serverless architectures.\n- [Apache Wicket](https://github.com/PhantomYdn/awesome-wicket#readme) - Java web app framework.\n- [Vert.x](https://github.com/vert-x3/vertx-awesome#readme) - Toolkit for building reactive apps on the JVM.\n- [Terraform](https://github.com/shuaibiyy/awesome-terraform#readme) - Tool for building, changing, and versioning infrastructure.\n- [Vapor](https://github.com/vapor-community/awesome-vapor#readme) - Server-side development in Swift.\n- [Dash](https://github.com/ucg8j/awesome-dash#readme) - Python web app framework.\n- [FastAPI](https://github.com/mjhea0/awesome-fastapi#readme) - Python web app framework.\n- [CDK](https://github.com/kolomied/awesome-cdk#readme) - Open-source software development framework for defining cloud infrastructure in code.\n- [IAM](https://github.com/kdeldycke/awesome-iam#readme) - User accounts, authentication and authorization.\n- [Slim](https://github.com/nekofar/awesome-slim#readme) - PHP framework.\n- [Fiber](https://github.com/gofiber/awesome-fiber#readme) - Web framework built on top of Fasthttp, the fastest HTTP engine for Go.\n- [Kustomize](https://github.com/DevOpsHiveHQ/awesome-kustomize#readme) - Kubernetes native declarative configuration management tool.\n- [OpenTofu](https://github.com/virtualroot/awesome-opentofu#readme) - Open-source infrastructure as code tool.\n- [Reflex](https://github.com/reflex-dev/awesome-reflex#readme) - Python web framework for building both your frontend and backend with no JavaScript.\n",
+    "category": "Technology",
+    "tags": [
+      "Awesome",
+      "OpenSource",
+      "Back-EndDevelopment",
+      "GitHub"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    "author": {
+      "name": "Sindre Sorhus & Community",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "role": "Open Source Maintainers"
+    },
+    "publishedAt": "2026-11-13T14:10:06.853Z",
+    "status": "published",
+    "readingTime": "2 min read",
+    "views": 1409,
+    "likes": 340,
+    "comments": [],
+    "skillLevel": "Intermediate"
+  },
+  {
+    "id": "post-awesome-front-end-development",
+    "title": "Awesome Front-End Development: The Curated Compendium",
+    "slug": "awesome-front-end-development",
+    "excerpt": "Explore the top curated open-source libraries, platforms, guides, and tools for Front-End Development compiled by the open source community.",
+    "content": "# Awesome Front-End Development\n\nA community-driven curation of remarkable tools, libraries, frameworks, and resources for **Front-End Development**, sourced directly from the open-source `sindresorhus/awesome` repository.\n\n---\n\n\n- [ES6 Tools](https://github.com/addyosmani/es6-tools#readme)\n- [Web Performance Optimization](https://github.com/davidsonfellipe/awesome-wpo#readme)\n- [Web Tools](https://github.com/lvwzhen/tools#readme)\n- [CSS](https://github.com/awesome-css-group/awesome-css#readme) - Style sheet language that specifies how HTML elements are displayed on screen.\n\t- [Critical-Path Tools](https://github.com/addyosmani/critical-path-css-tools#readme)\n\t- [Scalability](https://github.com/davidtheclark/scalable-css-reading-list#readme)\n\t- [Must-Watch Talks](https://github.com/AllThingsSmitty/must-watch-css#readme)\n\t- [Protips](https://github.com/AllThingsSmitty/css-protips#readme)\n\t- [Frameworks](https://github.com/troxler/awesome-css-frameworks#readme)\n- [React](https://github.com/enaqx/awesome-react#readme) - JavaScript library for building user interfaces.\n\t- [Relay](https://github.com/expede/awesome-relay#readme) - Framework for building data-driven React apps.\n\t- [React Hooks](https://github.com/glauberfc/awesome-react-hooks#readme) - Lets you use state and other React features without writing a class.\n- [Web Components](https://github.com/web-padawan/awesome-web-components#readme)\n- [Polymer](https://github.com/Granze/awesome-polymer#readme) - JavaScript library to develop Web Components.\n- [Angular](https://github.com/PatrickJS/awesome-angular#readme) - App framework.\n- [Backbone](https://github.com/sadcitizen/awesome-backbone#readme) - App framework.\n- [HTML5](https://github.com/diegocard/awesome-html5#readme) - Markup language used for websites & web apps.\n- [SVG](https://github.com/willianjusten/awesome-svg#readme) - XML-based vector image format.\n- [Canvas](https://github.com/raphamorim/awesome-canvas#readme)\n- [KnockoutJS](https://github.com/dnbard/awesome-knockout#readme) - JavaScript library.\n- [Dojo Toolkit](https://github.com/petk/awesome-dojo#readme) - JavaScript toolkit.\n- [Inspiration](https://github.com/NoahBuscher/Inspire#readme)\n- [Ember](https://github.com/ember-community-russia/awesome-ember#readme) - App framework.\n- [Android UI](https://github.com/wasabeef/awesome-android-ui#readme)\n- [iOS UI](https://github.com/cjwirth/awesome-ios-ui#readme)\n- [Meteor](https://github.com/Urigo/awesome-meteor#readme)\n- [BEM](https://github.com/sturobson/BEM-resources#readme)\n- [Flexbox](https://github.com/afonsopacifer/awesome-flexbox#readme)\n- [Web Typography](https://github.com/deanhume/typography#readme)\n- [Web Accessibility](https://github.com/brunopulis/awesome-a11y#readme)\n- [Material Design](https://github.com/sachin1092/awesome-material#readme)\n- [D3](https://github.com/wbkd/awesome-d3#readme) - Library for producing dynamic, interactive data visualizations.\n- [Emails](https://github.com/jonathandion/awesome-emails#readme)\n- [jQuery](https://github.com/petk/awesome-jquery#readme) - Easy to use JavaScript library for DOM manipulation.\n\t- [Tips](https://github.com/AllThingsSmitty/jquery-tips-everyone-should-know#readme)\n- [Web Audio](https://github.com/notthetup/awesome-webaudio#readme)\n- [Offline-First](https://github.com/pazguille/offline-first#readme)\n- [Static Website Services](https://github.com/agarrharr/awesome-static-website-services#readme)\n- [Cycle.js](https://github.com/cyclejs-community/awesome-cyclejs#readme) - Functional and reactive JavaScript framework.\n- [Text Editing](https://github.com/dok/awesome-text-editing#readme)\n- [Motion UI Design](https://github.com/fliptheweb/motion-ui-design#readme)\n- [Vue.js](https://github.com/vuejs/awesome-vue#readme) - App framework.\n- [Marionette.js](https://github.com/sadcitizen/awesome-marionette#readme) - App framework.\n- [Aurelia](https://github.com/aurelia-contrib/awesome-aurelia#readme) - App framework.\n- [Charting](https://github.com/zingchart/awesome-charting#readme)\n- [Ionic Framework](https://github.com/candelibas/awesome-ionic#readme)\n- [Chrome DevTools](https://github.com/ChromeDevTools/awesome-chrome-devtools#readme)\n- [PostCSS](https://github.com/jdrgomes/awesome-postcss#readme) - CSS tool.\n- [Draft.js](https://github.com/nikgraf/awesome-draft-js#readme) - Rich text editor framework for React.\n- [Service Workers](https://github.com/TalAter/awesome-service-workers#readme)\n- [Progressive Web Apps](https://github.com/TalAter/awesome-progressive-web-apps#readme)\n- [choo](https://github.com/choojs/awesome-choo#readme) - App framework.\n- [Redux](https://github.com/brillout/awesome-redux#readme) - State container for JavaScript apps.\n- [Browserify](https://github.com/browserify/awesome-browserify#readme) - Module bundler.\n- [Sass](https://github.com/Famolus/awesome-sass#readme) - CSS preprocessor.\n- [Ant Design](https://github.com/websemantics/awesome-ant-design#readme) - Enterprise-class UI design language.\n- [Less](https://github.com/LucasBassetti/awesome-less#readme) - CSS preprocessor.\n- [WebGL](https://github.com/sjfricke/awesome-webgl#readme) - JavaScript API for rendering 3D graphics.\n- [Preact](https://github.com/preactjs/awesome-preact#readme) - App framework.\n- [Progressive Enhancement](https://github.com/jbmoelker/progressive-enhancement-resources#readme)\n- [Next.js](https://github.com/unicodeveloper/awesome-nextjs#readme) - Framework for server-rendered React apps.\n- [lit](https://github.com/web-padawan/awesome-lit#readme) - Library for building web components with a declarative template system.\n- [JAMstack](https://github.com/automata/awesome-jamstack#readme) - Modern web development architecture based on client-side JavaScript, reusable APIs, and prebuilt markup.\n- [WordPress-Gatsby](https://github.com/henrikwirth/awesome-wordpress-gatsby#readme) - Web development technology stack with WordPress as a back end and Gatsby as a front end.\n- [Mobile Web Development](https://github.com/myshov/awesome-mobile-web-development#readme) - Creating a great mobile web experience.\n- [Storybook](https://github.com/lauthieb/awesome-storybook#readme) - Development environment for UI components.\n- [Blazor](https://github.com/AdrienTorris/awesome-blazor#readme) - .NET web framework using C#/Razor and HTML that runs in the browser with WebAssembly.\n- [PageSpeed Metrics](https://github.com/csabapalfi/awesome-pagespeed-metrics#readme) - Metrics to help understand page speed and user experience.\n- [Tailwind CSS](https://github.com/aniftyco/awesome-tailwindcss#readme) - Utility-first CSS framework for rapid UI development.\n- [Seed](https://github.com/seed-rs/awesome-seed-rs#readme) - Rust framework for creating web apps running in WebAssembly.\n- [Web Performance Budget](https://github.com/pajaydev/awesome-web-performance-budget#readme) - Techniques to ensure certain performance metrics for a website.\n- [Web Animation](https://github.com/sergey-pimenov/awesome-web-animation#readme) - Animations in the browser with JavaScript, CSS, SVG, etc.\n- [Yew](https://github.com/jetli/awesome-yew#readme) - Rust framework inspired by Elm and React for creating multi-threaded frontend web apps with WebAssembly.\n- [Material-UI](https://github.com/nadunindunil/awesome-material-ui#readme) - Material Design React components for faster and easier web development.\n- [Building Blocks for Web Apps](https://github.com/componently-com/awesome-building-blocks-for-web-apps#readme) - Standalone features to be integrated into web apps.\n- [Svelte](https://github.com/TheComputerM/awesome-svelte#readme) - App framework.\n- [Design systems](https://github.com/klaufel/awesome-design-systems#readme) - Collection of reusable components, guided by rules that ensure consistency and speed.\n- [Inertia.js](https://github.com/innocenzi/awesome-inertiajs#readme) - Make single-page apps without building an API.\n- [MDBootstrap](https://github.com/mdbootstrap/awesome-mdbootstrap#readme) - Templates, layouts, components, and widgets to rapidly build websites.\n- [Master CSS](https://github.com/master-co/awesome-master-css#readme) - A virtual CSS language with enhanced syntax.\n- [Hydrogen](https://github.com/shopify/awesome-hydrogen#readme) - Edge-first framework for building Shopify storefronts with React.\n- [Tiny JS](https://github.com/thoughtspile/awesome-tiny-js#readme) - Frontend libraries that fit into 2 kB with dependencies.\n- [Frontend GIS](https://github.com/joewdavies/awesome-frontend-gis#readme) - Geographic Information Systems (GIS) for web browsers.\n- [WebGPU](https://github.com/mikbry/awesome-webgpu#readme) - JavaScript API for rendering and compute on GPUs.\n- [WebAssembly](https://github.com/idematos/awesome-webassembly#readme) - A portable binary format for running code efficiently across platforms.\n",
+    "category": "Design",
+    "tags": [
+      "Awesome",
+      "OpenSource",
+      "Front-EndDevelopment",
+      "GitHub"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
+    "author": {
+      "name": "Sindre Sorhus & Community",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "role": "Open Source Maintainers"
+    },
+    "publishedAt": "2026-11-16T02:52:59.414Z",
+    "status": "published",
+    "readingTime": "4 min read",
+    "views": 1524,
+    "likes": 294,
+    "comments": [],
+    "skillLevel": "Intermediate"
+  },
+  {
+    "id": "post-awesome-programming-languages",
+    "title": "Awesome Programming Languages: The Curated Compendium",
+    "slug": "awesome-programming-languages",
+    "excerpt": "Explore the top curated open-source libraries, platforms, guides, and tools for Programming Languages compiled by the open source community.",
+    "content": "# Awesome Programming Languages\n\nA community-driven curation of remarkable tools, libraries, frameworks, and resources for **Programming Languages**, sourced directly from the open-source `sindresorhus/awesome` repository.\n\n---\n\n\n- [JavaScript](https://github.com/sorrycc/awesome-javascript#readme)\n\t- [Promises](https://github.com/wbinnssmith/awesome-promises#readme)\n\t- [Standard Style](https://github.com/standard/awesome-standard#readme) - Style guide and linter.\n\t- [Must Watch Talks](https://github.com/bolshchikov/js-must-watch#readme)\n\t- [Tips](https://github.com/loverajoel/jstips#readme)\n\t- [Network Layer](https://github.com/Kikobeats/awesome-network-js#readme)\n\t- [Micro npm Packages](https://github.com/parro-it/awesome-micro-npm-packages#readme)\n\t- [Mad Science npm Packages](https://github.com/feross/awesome-mad-science#readme) - Impossible sounding projects that exist.\n\t- [Maintenance Modules](https://github.com/maxogden/maintenance-modules#readme) - For npm packages.\n\t- [npm](https://github.com/sindresorhus/awesome-npm#readme) - Package manager.\n\t- [AVA](https://github.com/avajs/awesome-ava#readme) - Test runner.\n\t- [ESLint](https://github.com/dustinspecker/awesome-eslint#readme) - Linter.\n\t- [Functional Programming](https://github.com/stoeffel/awesome-fp-js#readme)\n\t- [Observables](https://github.com/sindresorhus/awesome-observables#readme)\n\t- [npm scripts](https://github.com/RyanZim/awesome-npm-scripts#readme) - Task runner.\n\t- [30 Seconds of Code](https://github.com/30-seconds/30-seconds-of-code#readme) - Code snippets you can understand in 30 seconds.\n\t- [Ponyfills](https://github.com/Richienb/awesome-ponyfills#readme) - Like polyfills but without overriding native APIs.\n- [Swift](https://github.com/matteocrippa/awesome-swift#readme) - Apple's compiled programming language that is secure, modern, programmer-friendly, and fast.\n\t- [Education](https://github.com/hsavit1/Awesome-Swift-Education#readme)\n\t- [Playgrounds](https://github.com/uraimo/Awesome-Swift-Playgrounds#readme)\n- [Python](https://github.com/vinta/awesome-python#readme) - General-purpose programming language designed for readability.\n\t- [Asyncio](https://github.com/timofurrer/awesome-asyncio#readme) - Asynchronous I/O in Python 3.\n\t- [Scientific Audio](https://github.com/faroit/awesome-python-scientific-audio#readme) - Scientific research in audio/music.\n\t- [CircuitPython](https://github.com/adafruit/awesome-circuitpython#readme) - A version of Python for microcontrollers.\n\t- [Data Science](https://github.com/krzjoa/awesome-python-data-science#readme) - Data analysis and machine learning.\n\t- [Typing](https://github.com/typeddjango/awesome-python-typing#readme) - Optional static typing for Python.\n\t- [MicroPython](https://github.com/mcauser/awesome-micropython#readme) - A lean and efficient implementation of Python 3 for microcontrollers.\n- [Rust](https://github.com/rust-unofficial/awesome-rust#readme)\n\t- [Pest](https://github.com/pest-parser/awesome-pest#readme) - Parser generator.\n- [Haskell](https://github.com/krispo/awesome-haskell#readme)\n- [PureScript](https://github.com/passy/awesome-purescript#readme)\n- [Go](https://github.com/avelino/awesome-go#readme)\n- [Scala](https://github.com/lauris/awesome-scala#readme)\n\t- [Scala Native](https://github.com/tindzk/awesome-scala-native#readme) - Optimizing ahead-of-time compiler for Scala based on LLVM.\n- [Ruby](https://github.com/markets/awesome-ruby#readme)\n- [Clojure](https://github.com/razum2um/awesome-clojure#readme)\n- [ClojureScript](https://github.com/hantuzun/awesome-clojurescript#readme)\n- [Elixir](https://github.com/h4cc/awesome-elixir#readme)\n- [Elm](https://github.com/sporto/awesome-elm#readme)\n- [Erlang](https://github.com/drobakowski/awesome-erlang#readme)\n- [Julia](https://github.com/svaksha/Julia.jl#readme) - High-level dynamic programming language designed to address the needs of high-performance numerical analysis and computational science.\n- [Lua](https://github.com/LewisJEllis/awesome-lua#readme)\n- [C/C++](https://github.com/fffaraz/awesome-cpp#readme) - General-purpose language with a bias toward system programming and embedded, resource-constrained software.\n- [R](https://github.com/qinwf/awesome-R#readme) - Functional programming language and environment for statistical computing and graphics.\n\t- [Learning](https://github.com/iamericfletcher/awesome-r-learning-resources#readme)\n- [D](https://github.com/dlang-community/awesome-d#readme)\n- [Common Lisp](https://github.com/CodyReichert/awesome-cl#readme) - Powerful dynamic multiparadigm language that facilitates iterative and interactive development.\n\t- [Learning](https://github.com/GustavBertram/awesome-common-lisp-learning#readme)\n- [Perl](https://github.com/hachiojipm/awesome-perl#readme)\n- [Groovy](https://github.com/kdabir/awesome-groovy#readme)\n- [Dart](https://github.com/yissachar/awesome-dart#readme)\n- [Java](https://github.com/akullpp/awesome-java#readme) - Popular secure object-oriented language designed for flexibility to \"write once, run anywhere\".\n\t- [RxJava](https://github.com/eleventigers/awesome-rxjava#readme)\n    - [J2ME](https://github.com/hstsethi/awesome-j2me#readme) - Java specification designed for old keypad phones and PDAs..\n- [Kotlin](https://github.com/KotlinBy/awesome-kotlin#readme)\n- [OCaml](https://github.com/ocaml-community/awesome-ocaml#readme)\n- [ColdFusion](https://github.com/seancoyne/awesome-coldfusion#readme)\n- [Fortran](https://github.com/rabbiabram/awesome-fortran#readme)\n- [PHP](https://github.com/ziadoz/awesome-php#readme) - Server-side scripting language.\n\t- [Composer](https://github.com/jakoch/awesome-composer#readme) - Package manager.\n- [Pascal](https://github.com/Fr0sT-Brutal/awesome-pascal#readme)\n- [AutoHotkey](https://github.com/ahkscript/awesome-AutoHotkey#readme)\n- [AutoIt](https://github.com/J2TeaM/awesome-AutoIt#readme)\n- [Crystal](https://github.com/veelenga/awesome-crystal#readme)\n- [CMake](https://github.com/onqtam/awesome-cmake#readme) - Build, test, and package software.\n- [ActionScript 3](https://github.com/robinrodricks/awesome-actionscript3#readme) - Object-oriented language targeting Adobe AIR.\n- [Idris](https://github.com/joaomilho/awesome-idris#readme) - General purpose pure functional programming language with dependent types influenced by Haskell and ML.\n- [Ada/SPARK](https://github.com/ohenley/awesome-ada#readme) - Modern programming language designed for large, long-lived apps where reliability and efficiency are essential.\n- [Q#](https://github.com/ebraminio/awesome-qsharp#readme) - Domain-specific programming language used for expressing quantum algorithms.\n- [Imba](https://github.com/koolamusic/awesome-imba#readme) - Programming language inspired by Ruby and Python and compiles to performant JavaScript.\n- [Vala](https://github.com/desiderantes/awesome-vala#readme) - Programming language designed to take full advantage of the GLib and GNOME ecosystems, while preserving the speed of C code.\n- [Coq](https://github.com/coq-community/awesome-coq#readme) - Formal language and environment for programming and specification which facilitates interactive development of machine-checked proofs.\n- [V](https://github.com/vlang/awesome-v#readme) - Simple, fast, safe, compiled language for developing maintainable software.\n- [Move](https://github.com/MystenLabs/awesome-move#readme) - Domain-specific programming language for writing safe smart contracts.\n- [Esolangs](https://github.com/angrykoala/awesome-esolangs#readme) - Programming languages designed for experimentation or as jokes rather than actual use.\n- [VBA](https://github.com/sancarn/awesome-vba#readme) - An event-driven version of Visual Basic 6.0 built into most Microsoft Office apps for automation and scripting.\n- [F#](https://github.com/fsprojects/awesome-fsharp#readme) - A .NET-based language with focus on functional programming.\n\n<br>\n<hr>\n<br>\n<br>\n<a href=\"https://vshymanskyy.github.io/StandWithUkraine\">\n\t<img src=\"https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg\">\n</a>\n<br>\n<br>\n<hr>\n<br>\n",
+    "category": "Technology",
+    "tags": [
+      "Awesome",
+      "OpenSource",
+      "ProgrammingLanguages",
+      "GitHub"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+    "author": {
+      "name": "Sindre Sorhus & Community",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "role": "Open Source Maintainers"
+    },
+    "publishedAt": "2026-11-16T23:26:52.505Z",
+    "status": "published",
+    "readingTime": "3 min read",
+    "views": 1390,
+    "likes": 72,
+    "comments": [],
+    "skillLevel": "Intermediate"
+  },
+  {
+    "id": "post-awesome-platforms",
+    "title": "Awesome Platforms: The Curated Compendium",
+    "slug": "awesome-platforms",
+    "excerpt": "Explore the top curated open-source libraries, platforms, guides, and tools for Platforms compiled by the open source community.",
+    "content": "# Awesome Platforms\n\nA community-driven curation of remarkable tools, libraries, frameworks, and resources for **Platforms**, sourced directly from the open-source `sindresorhus/awesome` repository.\n\n---\n\n\n- [Node.js](https://github.com/sindresorhus/awesome-nodejs#readme) - Async non-blocking event-driven JavaScript runtime built on Chrome's V8 JavaScript engine.\n\t- [Cross-Platform](https://github.com/bcoe/awesome-cross-platform-nodejs#readme) - Writing cross-platform code on Node.js.\n- [Frontend Development](https://github.com/dypsilon/frontend-dev-bookmarks#readme)\n- [iOS](https://github.com/vsouza/awesome-ios#readme) - Mobile operating system for Apple phones and tablets.\n- [Android](https://github.com/JStumpp/awesome-android#readme) - Mobile operating system developed by Google.\n- [IoT & Hybrid Apps](https://github.com/weblancaster/awesome-IoT-hybrid#readme)\n- [Electron](https://github.com/sindresorhus/awesome-electron#readme) - Cross-platform native desktop apps using JavaScript/HTML/CSS.\n- [Cordova](https://github.com/busterc/awesome-cordova#readme) - JavaScript API for hybrid apps.\n- [React Native](https://github.com/jondot/awesome-react-native#readme) - JavaScript framework for writing natively rendering mobile apps for iOS and Android.\n- Linux\n\t- [Containers](https://github.com/Friz-zy/awesome-linux-containers#readme)\n\t- [eBPF](https://github.com/zoidbergwill/awesome-ebpf#readme) - Virtual machine that allows you to write more efficient and powerful tracing and monitoring for Linux systems.\n\t- [Arch-based Projects](https://github.com/PandaFoss/Awesome-Arch#readme) - Linux distributions and projects based on Arch Linux.\n\t- [AppImage](https://github.com/AppImageCommunity/awesome-appimage#readme) - Package apps in a single file that works on various mainstream Linux distributions.\n\t- [Omarchy](https://github.com/aorumbayev/awesome-omarchy#readme) - Opinionated Arch Linux and Hyprland desktop environment from the creator of Ruby on Rails.\n- macOS - Operating system for Apple's Mac computers.\n\t- [Screensavers](https://github.com/agarrharr/awesome-macos-screensavers#readme)\n\t- [Apps](https://github.com/jaywcjlove/awesome-mac#readme)\n\t- [Open Source Apps](https://github.com/serhii-londar/open-source-mac-os-apps#readme)\n- [watchOS](https://github.com/yenchenlin/awesome-watchos#readme) - Operating system for the Apple Watch.\n- [JVM](https://github.com/deephacks/awesome-jvm#readme)\n- [Salesforce](https://github.com/mailtoharshit/awesome-salesforce#readme)\n- [Amazon Web Services](https://github.com/donnemartin/awesome-aws#readme)\n- [Windows](https://github.com/0pandadev/awesome-windows#readme) - Consumer desktop operating system.\n\t- [PowerToys Run Plugins](https://github.com/hlaueriksson/awesome-powertoys-run-plugins#readme) - Community plugins for the Windows quick launcher.\n- [IPFS](https://github.com/ipfs/awesome-ipfs#readme) - P2P hypermedia protocol.\n- [Fuse](https://github.com/fuse-compound/awesome-fuse#readme) - Mobile development tools.\n- [Heroku](https://github.com/ianstormtaylor/awesome-heroku#readme) - Cloud platform as a service.\n- [Raspberry Pi](https://github.com/thibmaek/awesome-raspberry-pi#readme) - Credit card-sized computer aimed at teaching kids programming, but capable of a lot more.\n- [WebExtensions](https://github.com/fregante/Awesome-WebExtensions#readme) - Cross-browser extension system.\n- [Smart TV](https://github.com/vitalets/awesome-smart-tv#readme) - Create apps for different TV platforms.\n- [GNOME](https://github.com/Kazhnuz/awesome-gnome#readme) - Simple and distraction-free desktop environment for Linux.\n- [KDE](https://github.com/francoism90/awesome-kde#readme) - A free software community dedicated to creating an open and user-friendly computing experience.\n- [.NET](https://github.com/quozd/awesome-dotnet#readme)\n\t- [Core](https://github.com/thangchung/awesome-dotnet-core#readme)\n\t- [Roslyn](https://github.com/ironcev/awesome-roslyn#readme) - Open-source compilers and code analysis APIs for C# and VB.NET languages.\n- [DigitalOcean](https://github.com/jonleibowitz/awesome-digitalocean#readme) - Cloud computing platform designed for developers.\n- [Flutter](https://github.com/Solido/awesome-flutter#readme) - Google's mobile SDK for building native iOS and Android apps from a single codebase written in Dart.\n- [Home Assistant](https://github.com/frenck/awesome-home-assistant#readme) - Open source home automation that puts local control and privacy first.\n- [IBM Cloud](https://github.com/victorshinya/awesome-ibmcloud#readme) - Cloud platform for developers and companies.\n- [Firebase](https://github.com/jthegedus/awesome-firebase#readme) - App development platform built on Google Cloud.\n- [Adafruit IO](https://github.com/adafruit/awesome-adafruitio#readme) - Visualize and store data from any device.\n- [Cloudflare](https://github.com/irazasyed/awesome-cloudflare#readme) - CDN, DNS, DDoS protection, and security for your site.\n- [Actions on Google](https://github.com/ravirupareliya/awesome-actions-on-google#readme) - Developer platform for Google Assistant.\n- [ESP](https://github.com/agucova/awesome-esp#readme) - Low-cost microcontrollers with WiFi and broad IoT applications.\n- [Deno](https://github.com/denolib/awesome-deno#readme) - A secure runtime for JavaScript and TypeScript that uses V8 and is built in Rust.\n- [DOS](https://github.com/balintkissdev/awesome-dos#readme) - Operating system for x86-based personal computers that was popular during the 1980s and early 1990s.\n- [Nix](https://github.com/nix-community/awesome-nix#readme) - Package manager for Linux and other Unix systems that makes package management reliable and reproducible.\n- [Integration](https://github.com/stn1slv/awesome-integration#readme) - Linking together different IT systems (components) to functionally cooperate as a whole.\n- [Node-RED](https://github.com/naimo84/awesome-nodered#readme) - A programming tool for wiring together hardware devices, APIs, and online services.\n- [Low Code](https://github.com/zenitysec/awesome-low-code#readme) - Allowing business professionals to address their needs on their own with little to no coding skills.\n- [Capacitor](https://github.com/riderx/awesome-capacitor#readme) - Cross-platform open source runtime for building Web Native apps.\n- [ArcGIS Developer](https://github.com/Esri/awesome-arcgis-developer#readme) - Mapping and location analysis platform for developers.\n- [Bluetooth Low Energy](https://github.com/dotintent/awesome-ble#readme) - Low-power wireless communication protocol ideal for IoT, wearables, and other battery-powered applications.\n- [Uno Platform](https://github.com/MartinZikmund/awesome-uno-platform#readme) - Open-source .NET UI platform for building cross-platform apps.\n- [Firebase Genkit](https://github.com/xavidop/awesome-firebase-genkit#readme) - An open-source framework for building AI-powered apps and features.\n- [Backstage](https://github.com/shano/awesome-backstage#readme) - Open-source platform for building Internal Developer Portals that unify tools and workflows.\n",
+    "category": "Technology",
+    "tags": [
+      "Awesome",
+      "OpenSource",
+      "Platforms",
+      "GitHub"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
+    "author": {
+      "name": "Sindre Sorhus & Community",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "role": "Open Source Maintainers"
+    },
+    "publishedAt": "2026-11-09T04:55:32.937Z",
+    "status": "published",
+    "readingTime": "4 min read",
+    "views": 2076,
+    "likes": 364,
+    "comments": [],
+    "skillLevel": "Intermediate"
+  },
+  {
+    "id": "post-awesome-manifesto",
+    "title": "The Awesome Manifesto: What Makes a Curated List Truly Awesome",
+    "slug": "the-awesome-manifesto-curated-lists",
+    "excerpt": "Only awesome is awesome. Research if the stuff you are including is actually exceptional. A foundational guide by Sindre Sorhus on curating software.",
+    "content": "# The awesome manifesto\n\nIf you want your list to be included in `awesome`, try to only include actual awesome stuff in your list. After all, it's a curation, not a collection.\n\nBut **what is awesome?**\n\n## Only awesome is awesome\n\nResearch if the stuff you're including is actually awesome. Only put stuff on the list that you or another contributor can personally recommend. You should rather leave stuff out than include too much.\n\n## Awesome badge\n\nThis badge is for Awesome lists.\n\n[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)\n[![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)\n[![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)\n\nAdd an awesome badge to the top of your list, right next to the title. [Example](https://github.com/sindresorhus/awesome-nodejs). You can choose either the regular badge or the flat one.\n\n```md\n[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)\n[![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)\n[![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)\n```\n\nYou are allowed to use the badge on lists not included here and also on private lists.\n\n*The badges should not be modified in any way.*\n\n## Awesome mentioned badge\n\nThis badge is intended for projects featured in an Awesome list (**not for Awesome lists themselves**). For example, the [Chalk](https://github.com/chalk/chalk) project could feature this badge because it's listed in [Awesome Node.js](https://github.com/sindresorhus/awesome-nodejs). It's totally optional for projects, but it's a nice way to show they've been featured in an Awesome list. You can choose either the regular badge or the flat one.\n\n[![Mentioned in Awesome](https://awesome.re/mentioned-badge.svg)](https://awesome.re)\n[![Mentioned in Awesome](https://awesome.re/mentioned-badge-flat.svg)](https://awesome.re)\n\n**Fill in the placeholders (Name and URL):**\n\n```md\n[![Mentioned in Awesome <INSERT LIST NAME>](https://awesome.re/mentioned-badge.svg)](https://github.com/<INSERT LIST URL>)\n[![Mentioned in Awesome <INSERT LIST NAME>](https://awesome.re/mentioned-badge-flat.svg)](https://github.com/<INSERT LIST URL>)\n```\n\nExample:\n\n```md\n[![Mentioned in Awesome Node.js](https://awesome.re/mentioned-badge.svg)](https://github.com/sindresorhus/awesome-nodejs)\n```\n\nIf you're an Awesome list maintainer, you could encourage projects in your list to add the badge.\n\n*The badges should not be modified in any way.*\n\n## Comment on why something is awesome\n\nApart from suggesting a particular item on your list, you should also inform your readers *why* it's on the list and how they will benefit from it.\n\n## Make it clear what the list is about\n\nHave a succinct description at the top of your readme. Make sure your list covers a certain scope and nothing else. Link to other awesome lists if you think they already cover a certain subject well enough.\n\n## Pay attention to grammar\n\nEnsure your list is grammatically correct, typo-free and has no Markdown formatting errors. This should also apply to pull requests.\n\n## Choose an appropriate license\n\nKeep in mind that if you [haven't selected a license](https://choosealicense.com/no-license/), it basically means the people are *not* allowed to reproduce, distribute or create derivative works.\n\n[Creative Commons licenses](https://creativecommons.org/) are perfect for this purpose. **We would recommend [`CC0`](https://creativecommons.org/publicdomain/zero/1.0/).** Code licenses like MIT, BSD, GPL, and so forth are not recommended.\n\n## Include contribution guidelines\n\nPeople who are contributing to your list should have a clear understanding of how they should do so.\n\nIf you don't feel like writing one from scratch, feel free to take our [contributing.md](contributing.md) and modify it to your own needs.\n\n## Stylize your list properly\n\nCreate a [table of contents](https://github.com/sindresorhus/stuff/blob/main/toc-generators.md), organize the content into different categories, and use images if suitable. Ensure all entries are consistent (e.g. all entry descriptions end in a `.`).\n\n## Accept other people's opinion\n\nIf you're an owner of the list, respect other people's opinions. If there are plenty of users not agreeing with your decision, give it a second thought.\n",
+    "category": "Productivity",
+    "tags": [
+      "Awesome",
+      "OpenSource",
+      "Curation",
+      "Standards",
+      "GitHub"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+    "author": {
+      "name": "Sindre Sorhus",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "role": "Open Source Creator"
+    },
+    "publishedAt": "2026-11-18T10:00:00.000Z",
+    "status": "published",
+    "readingTime": "3 min read",
+    "views": 3420,
+    "likes": 412,
+    "comments": [
+      {
+        "id": "c-awesome-1",
+        "author": "Linus Tech",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+        "content": "The gold standard for GitHub curations. Great to have this directly readable in the blog!",
+        "createdAt": "2026-11-18T11:00:00.000Z",
+        "likes": 24
+      }
+    ],
+    "skillLevel": "Foundational"
+  },
+  {
+    "id": "post-1795002522514-e1k7wq",
+    "title": "The Rise of Autonomous AI Agents in 2026",
+    "slug": "the-rise-of-autonomous-ai-agents-in-2026",
+    "excerpt": "How intelligent software entities are moving from passive chat prompts to proactive autonomous workflow execution.",
+    "content": "# The Rise of Autonomous AI Agents in 2026\n\nArtificial intelligence has evolved far beyond conversational chatbots. In 2026, we are witnessing the widespread adoption of **Autonomous AI Agents**—software entities capable of perceiving their environment, reasoning about complex objectives, and executing sequences of tools to achieve tangible goals.\n\n## From Chatbots to Action-Oriented Agents\n\nTraditional language models acted primarily as reactive encyclopedias. You gave a prompt, and the model responded with text. Agents, however, operate in dynamic loops:\n\n1. **Perception**: Ingesting context from databases, APIs, codebases, and user instructions.\n2. **Reasoning & Planning**: Decomposing large, ambiguous objectives into ordered subtasks.\n3. **Tool Invocation**: Reading files, writing code, executing queries, or triggering workflows.\n4. **Self-Correction**: Inspecting execution results, detecting errors, and pivoting automatically.\n\n> \"The true measure of an agent's intelligence is not how gracefully it answers a question, but how reliably it resolves an unforeseen error during autonomous execution.\"\n\n## Real-World Impact\n\nAcross software engineering, healthcare diagnostics, and automated research synthesis, agents are handling repetitive friction points. Teams can now focus on creative strategy while agents handle verification, automated test generation, and multi-service orchestration.\n\n### Key Considerations for 2027\n* **Sandboxing**: Restricting autonomous agents to secure, isolated execution environments.\n* **Human-in-the-Loop**: Setting sensible approval checkpoints for critical operations.\n* **Deterministic Auditing**: Maintaining transparent logs of every reasoning step and tool call.\n\nThe era of software acting as a proactive collaborator has arrived.",
+    "category": "Technology",
+    "tags": [
+      "AI",
+      "Automation",
+      "Future",
+      "Tech"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+    "author": {
+      "name": "Elena Rostova",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "role": "Writer"
+    },
+    "publishedAt": "2026-11-14T00:00:00.000Z",
+    "status": "published",
+    "readingTime": "2 min read",
+    "views": 0,
+    "likes": 0,
+    "comments": [],
+    "skillLevel": "Intermediate"
+  },
+  {
+    "id": "post-modern-ui-principles",
+    "title": "Modern UI Principles: Crafting Delightful Digital Experiences",
+    "slug": "modern-ui-principles-delightful-experiences",
+    "excerpt": "A deep dive into typography, micro-interactions, spatial hierarchy, and accessibility in modern product design.",
+    "content": "# Modern UI Principles: Crafting Delightful Digital Experiences\n\nIn an era of instant gratification and high user expectations, great design is no longer just how an application looks—it is fundamentally how it **feels** and how smoothly it removes cognitive friction.\n\n## 1. Intentional Spatial Hierarchy\n\nWhitespace is not empty space; it is an active structural element. Clean whitespace directs the human eye along a logical path of discovery:\n\n- **Primary Focus**: Bold, unmistakable hero headings with strong typographic contrast.\n- **Secondary Context**: Scannable metadata, pill tags, and reading indicators.\n- **Action Targets**: High-contrast, tactile call-to-action buttons that provide immediate visual feedback on hover and tap.\n\n```css\n/* Fluid Typography & Balanced Spacing */\n:root {\n  --space-unit: 8px;\n  --space-md: calc(var(--space-unit) * 3);\n  --font-display: 'Inter', system-ui, -apple-system, sans-serif;\n}\n```\n\n## 2. Micro-Interactions that Inform\n\nMicro-interactions bridge the gap between human action and digital feedback. A subtle button scale transition, a clean skeleton loader, or a reassuring toast notification tells the user: *\"Your action was received and processed.\"*\n\n## 3. High Accessibility by Default\n\nTrue craftsmanship means building for everyone:\n* Maintain WCAG 2.2 AA color contrast ratios (at least 4.5:1 for body text).\n* Ensure full keyboard navigation with visible focus rings.\n* Respect `prefers-reduced-motion` to safeguard users with vestibular sensitivities.\n\nDesign is not ornamentation; it is the art of lucid communication.",
+    "coverImage": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
+    "category": "Design",
+    "tags": [
+      "UI/UX",
+      "Design",
+      "Web",
+      "Typography"
+    ],
+    "author": {
+      "name": "Marcus Vance",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "role": "Product Designer"
+    },
+    "publishedAt": "2026-11-12T14:15:00.000Z",
+    "status": "published",
+    "readingTime": "3 min read",
+    "views": 890,
+    "likes": 95,
+    "comments": [
+      {
+        "id": "c3",
+        "author": "Sophia Sterling",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+        "content": "Love the emphasis on spatial hierarchy. Cluttered interfaces exhaust users faster than slow load times.",
+        "createdAt": "2026-11-13T16:30:00.000Z",
+        "likes": 5
+      }
+    ],
+    "skillLevel": "Intermediate"
+  },
+  {
+    "id": "post-deep-work-focus",
+    "title": "Deep Work in a Hyper-Connected World: Reclaiming Your Focus",
+    "slug": "deep-work-in-hyper-connected-world",
+    "excerpt": "Practical rituals, digital hygiene strategies, and cognitive frameworks to cultivate uninterrupted focus in 2026.",
+    "content": "# Deep Work in a Hyper-Connected World\n\nThe modern knowledge worker battles an endless barrage of notifications, slack pings, and algorithmic feeds. Yet, high-value creative and engineering breakthroughs demand continuous, undisturbed blocks of deep cognitive focus.\n\n## The Cognitive Cost of Context Switching\n\nEvery time you glance at an incoming notification, your brain pays an \"attention residue\" tax. Studies show it takes an average of **23 minutes and 15 seconds** to return to deep flow after a brief distraction.\n\n### The 90-Minute Focus Protocol\nTry structuring your workday into two dedicated sprint cycles:\n1. **Zero Distraction Window**: Turn off all communication channels and email clients.\n2. **Singular Objective**: Define exactly one tangible deliverable before starting the timer.\n3. **Physical Environment Cues**: Put on noise-cancelling headphones or change physical workspaces to signal flow state.\n4. **Deliberate Decompression**: After 90 minutes, step away from screens completely for a 15-minute walk.\n\n> \"Clarity about what matters provides clarity about what does not.\" — Cal Newport\n\nWhen you protect your attention with the same discipline you apply to your calendar, the quality of your output scales exponentially.",
+    "coverImage": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80",
+    "category": "Productivity",
+    "tags": [
+      "Focus",
+      "Productivity",
+      "Habits",
+      "Mindset"
+    ],
+    "author": {
+      "name": "Sophia Sterling",
+      "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+      "role": "Productivity Consultant"
+    },
+    "publishedAt": "2026-11-10T08:00:00.000Z",
+    "status": "published",
+    "readingTime": "4 min read",
+    "views": 1560,
+    "likes": 210,
+    "comments": [],
+    "skillLevel": "Foundational"
+  },
+  {
+    "id": "post-edge-computing-latency",
+    "title": "The Rise of Edge Computing: Low Latency Everywhere",
+    "slug": "rise-of-edge-computing-low-latency",
+    "excerpt": "Exploring how distributed computation at CDN edge nodes is transforming real-time applications and serverless architectures.",
+    "content": "# The Rise of Edge Computing: Low Latency Everywhere\n\nBy shifting compute workloads from centralized cloud regions directly to edge servers situated within milliseconds of end-users, modern applications achieve unprecedented responsiveness.\n\n## Why Edge Computing Matters\n\n1. **Sub-50ms Latency**: Delivering dynamic personalization and routing decisions right at the boundary.\n2. **Reduced Egress Bandwidth**: Pre-filtering and aggregating high-volume IoT and analytics telemetry locally before syncing to core data lakes.\n3. **Resilience**: Regional outages don't take down the entire distributed compute mesh.\n\n```typescript\n// Edge Request Handler Pattern\nexport default async function handleRequest(request: Request): Promise<Response> {\n  const geo = request.headers.get('cf-ipcountry') || 'US';\n  const cachedData = await fetchEdgeCache(geo);\n  return new Response(JSON.stringify(cachedData), {\n    headers: { 'content-type': 'application/json' }\n  });\n}\n```\n\nAs lightweight V8 isolates continue to outpace container cold-starts, edge computing is quickly becoming the default topology for web services.",
+    "coverImage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+    "category": "Technology",
+    "tags": [
+      "Cloud",
+      "Architecture",
+      "Edge",
+      "Performance"
+    ],
+    "author": {
+      "name": "David Kim",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+      "role": "Cloud Infrastructure Architect"
+    },
+    "publishedAt": "2026-11-08T16:45:00.000Z",
+    "status": "published",
+    "readingTime": "3 min read",
+    "views": 670,
+    "likes": 74,
+    "comments": [],
+    "skillLevel": "Advanced"
+  },
+  {
+    "id": "post-specialty-pour-over",
+    "title": "The Art of Specialty Pour-Over: A Modern Brew Guide",
+    "slug": "art-of-specialty-pour-over-brew-guide",
+    "excerpt": "Unlocking nuanced floral and fruity tasting notes through water chemistry, grind uniformity, and precise extraction variables.",
+    "content": "# The Art of Specialty Pour-Over: A Modern Brew Guide\n\nBrewing extraordinary filter coffee is part science, part mindful ritual. When you understand the thermodynamic variables at play, your morning cup transforms from a caffeinated routine into an exquisite sensory experience.\n\n## Essential Brewing Variables\n\n- **Water Temperature**: 92°C to 94°C (198°F - 201°F) brings out bright acidity without extracting astringent tannins.\n- **Grind Consistency**: Medium-fine, resembling sea salt. Invest in a burr grinder with minimal micro-fines.\n- **Ratio**: The golden ratio is **1:16** (15g coffee to 240g water).\n\n### The Four-Stage Pour Method\n1. **Bloom (45s)**: Pour 45g of water to degas CO₂ and evenly saturate the grounds bed.\n2. **First Pulse**: Gently pour circular spirals up to 120g.\n3. **Second Pulse**: Bring total weight to 180g.\n4. **Final Flush**: Complete the brew at 240g with a gentle clockwise swirl.\n\nEnjoy slowly as the cup cools, allowing subtle notes of jasmine, peach, and bergamot to flourish.",
+    "coverImage": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80",
+    "category": "Lifestyle",
+    "tags": [
+      "Coffee",
+      "Craft",
+      "Lifestyle",
+      "Morning"
+    ],
+    "author": {
+      "name": "Chloe Bennett",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      "role": "Barista & Food Stylist"
+    },
+    "publishedAt": "2026-11-05T07:15:00.000Z",
+    "status": "published",
+    "readingTime": "3 min read",
+    "views": 1120,
+    "likes": 145,
+    "comments": [],
+    "skillLevel": "Intermediate"
+  },
+  {
+    "id": "post-building-sustainable-habits",
+    "title": "Atomic Consistency: Building Habits that Actually Stick",
+    "slug": "atomic-consistency-habits-that-stick",
+    "excerpt": "Why relying on motivation fails, and how tiny system-level changes create compound life transformations over time.",
+    "content": "# Atomic Consistency: Building Habits that Actually Stick\n\nMost ambitious goals fail not from a lack of willpower, but from poor friction architecture. Motivation is an emotional wave; systems are reliable anchors.\n\n## The Friction Rule\n\nMake good habits effortless and bad habits inconvenient:\n\n* **Reduce Activation Energy**: If you want to write daily, leave your editor open on your desktop with the cursor already blinking at the first sentence.\n* **Habit Stacking**: Anchor your new habit to an already ingrained behavior (e.g., *\"After I pour my morning brew, I will write 250 words.\"*).\n* **The 2-Minute Rule**: Scale down any habit until it takes less than 120 seconds to begin.\n\nConsistency compounds quietly before results become visible.",
+    "coverImage": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1200&q=80",
+    "category": "Productivity",
+    "tags": [
+      "Habits",
+      "Growth",
+      "Mindset",
+      "Life"
+    ],
+    "author": {
+      "name": "Elena Rostova",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "role": "Author & Researcher"
+    },
+    "publishedAt": "2026-11-02T11:00:00.000Z",
+    "status": "published",
+    "readingTime": "3 min read",
+    "views": 780,
+    "likes": 98,
+    "comments": [],
+    "skillLevel": "Foundational"
+  }
+]

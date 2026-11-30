@@ -1,0 +1,137 @@
+import type { Metadata } from 'next';
+import './globals.css';
+import { LanguageProvider } from '@/components/LanguageContext';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import AnalyticsTracker from '@/components/analytics/AnalyticsTracker';
+
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://arthoverse.vercel.app').replace(/\/$/, '');
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'ArthoVerse | Make Money, Learn Tech, Live Better',
+    template: '%s | ArthoVerse'
+  },
+  description:
+    'Empowering creators and professionals to make money online, master AI & tech, land high-paying jobs abroad, and achieve financial independence. Bilingual in English & Bengali.',
+  keywords: [
+    'Make Money Online 2026',
+    'Jobs Abroad Visa Sponsorship',
+    'AI & Tech Guides',
+    'Google AdSense High CPC',
+    'Affiliate Marketing Blueprint',
+    'Personal Finance Investing',
+    'Remote Work Careers'
+  ],
+  alternates: { canonical: siteUrl },
+  authors: [{ name: 'ArthoVerse Editorial Team' }],
+  creator: 'ArthoVerse',
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: siteUrl,
+    siteName: 'ArthoVerse',
+    title: 'ArthoVerse | Make Money, Learn Tech, Live Better',
+    description: 'Empowering creators and professionals to make money online, master AI & tech, land high-paying jobs abroad, and achieve financial independence.',
+    images: [
+      {
+        url: `${siteUrl}/api/og?title=${encodeURIComponent('Make Money, Learn Tech, Live Better')}&category=ArthoVerse`,
+        width: 1200,
+        height: 630,
+        alt: 'ArthoVerse — Make Money, Learn Tech, Live Better'
+      }
+    ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ArthoVerse | Make Money, Learn Tech, Live Better',
+    description: 'Empowering creators and professionals to make money online, master AI & tech, and land jobs abroad.',
+    creator: '@arthoverse'
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1
+    }
+  }
+};
+
+export default function RootLayout({
+  children
+}: {
+  children: React.ReactNode;
+}) {
+  const orgWebsiteSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${siteUrl}/#organization`,
+        name: 'ArthoVerse',
+        url: siteUrl,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteUrl}/icon.png`
+        },
+        description: 'Independent digital publishing network dedicated to online income, AI technology, personal finance, and international career relocation.',
+        sameAs: [
+          'https://twitter.com/arthoverse',
+          'https://facebook.com/arthoverse',
+          'https://linkedin.com/company/arthoverse'
+        ]
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: siteUrl,
+        name: 'ArthoVerse',
+        publisher: {
+          '@id': `${siteUrl}/#organization`
+        },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${siteUrl}/search?q={search_term_string}`,
+          'query-input': 'required name=search_term_string'
+        }
+      }
+    ]
+  };
+
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Organization & WebSite JSON-LD */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgWebsiteSchema) }}
+        />
+        {/* Google AdSense Script */}
+        {process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
+            crossOrigin="anonymous"
+          />
+        )}
+      </head>
+      <body className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-blue-500 selection:text-white">
+        <LanguageProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </LanguageProvider>
+        {/* Public Visitor Analytics (GA4 & Vercel Web Analytics) - Excluded on /admin */}
+        <AnalyticsTracker />
+      </body>
+    </html>
+  );
+}
