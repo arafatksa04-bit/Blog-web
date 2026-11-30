@@ -4,6 +4,8 @@ import React from 'react';
 import { Star, ExternalLink, Check, Award } from 'lucide-react';
 import { AffiliateProduct } from '@/types';
 import { useLanguage } from '@/components/LanguageContext';
+import { Badge } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
 
 interface ComparisonTableProps {
   products: AffiliateProduct[];
@@ -17,7 +19,7 @@ export default function ComparisonTable({ products, title }: ComparisonTableProp
 
   return (
     <div className="my-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md overflow-hidden">
-      <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white flex items-center justify-between">
+      <div className="p-4 sm:p-5 bg-ink text-white flex items-center justify-between">
         <div>
           <h3 className="font-bold text-base sm:text-lg">
             {title || (lang === 'bn' ? 'তুলনামূলক স্পেসিফিকেশন ও মূল্য টেবিল' : 'Product Comparison Table')}
@@ -57,9 +59,12 @@ export default function ComparisonTable({ products, title }: ComparisonTableProp
                     <div>
                       <div className="font-bold">{item.product_name}</div>
                       {item.badge && (
-                        <span className="inline-block mt-0.5 text-[10px] px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold">
+                        <Badge
+                          size="sm"
+                          className="mt-0.5 rounded bg-blue-100 px-1.5 py-0.5 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300"
+                        >
                           {item.badge}
-                        </span>
+                        </Badge>
                       )}
                     </div>
                   </div>
@@ -92,7 +97,7 @@ export default function ComparisonTable({ products, title }: ComparisonTableProp
                     href={item.affiliate_url}
                     target="_blank"
                     rel="nofollow noopener sponsored"
-                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm transition"
+                    className={buttonVariants({ size: 'sm', className: 'h-8 rounded-lg py-1.5' })}
                   >
                     <span>{lang === 'bn' ? 'অফার দেখুন' : 'View Deal'}</span>
                     <ExternalLink className="w-3 h-3" />

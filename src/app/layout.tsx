@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Sora } from 'next/font/google';
+import { Inter, Sora, Noto_Sans_Bengali } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageContext';
 import Navbar from '@/components/layout/Navbar';
@@ -20,6 +20,18 @@ const sora = Sora({
   subsets: ['latin'],
   weight: ['600', '700', '800'],
   variable: '--font-display',
+  display: 'swap',
+});
+
+// Bengali face (BRAND.md / arthoverse-current.md): বাংলা strings render in
+// Noto Sans Bengali at the same sizes as their English twin. Previously
+// only latin-subset Inter/Sora were loaded, so Bengali fell back to a
+// system font. Weights match Inter so `font-bengali` can stand in for
+// `font-sans` weight-for-weight.
+const notoSansBengali = Noto_Sans_Bengali({
+  subsets: ['bengali', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-bengali',
   display: 'swap',
 });
 
@@ -128,7 +140,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${sora.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${sora.variable} ${notoSansBengali.variable}`}>
       <head>
         {/* Organization & WebSite JSON-LD */}
         <script
@@ -153,7 +165,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-blue-500 selection:text-white">
+      {/* Paper/Ink body (brand tokens, not slate-50/950): light background is
+          Paper #F8FAFC, dark background is Ink #0B1220. `font-sans` makes the
+          loaded Inter face actually render (F-03). */}
+      <body className="min-h-screen flex flex-col bg-paper dark:bg-ink font-sans text-slate-900 dark:text-slate-100 antialiased selection:bg-blue-500 selection:text-white">
         <LanguageProvider>
           <Navbar />
           <main className="flex-1">{children}</main>

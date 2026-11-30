@@ -10,6 +10,14 @@ module.exports = {
     extend: {
       colors: {
         ink: '#0B1220',
+        paper: '#F8FAFC',
+        // Brand accent tokens (BRAND.md) — one accent per job: blue = brand,
+        // green = money/earnings, rose = trending, amber = affiliate/deals.
+        // Single-value tokens on purpose: accents are used flat or with
+        // opacity modifiers (bg-money/10), never as multi-step scales.
+        money: '#059669',
+        trending: '#E11D48',
+        affiliate: '#D97706',
         brand: {
           50: '#eff6ff',
           100: '#dbeafe',
@@ -23,18 +31,15 @@ module.exports = {
           900: '#1e3a8a',
           950: '#172554',
         },
-        accent: {
-          50: '#fff7ed',
-          100: '#ffedd5',
-          500: '#f97316',
-          600: '#ea580c',
-          700: '#c2410c',
-        }
+        // NOTE (30 Nov 2026, ui-ux-pro-max token pass): the `accent` orange
+        // scale (#f97316 / #ea580c / #c2410c) is REMOVED. It matched no brand
+        // colour — brand amber is #D97706 (now `affiliate`) — and grep
+        // confirmed zero `accent-*` uses in src/, so nothing was re-pointed.
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Noto Sans Bengali', 'sans-serif'],
         display: ['var(--font-display)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
-        bengali: ['Noto Sans Bengali', 'Hind Siliguri', 'sans-serif'],
+        bengali: ['var(--font-bengali)', 'Noto Sans Bengali', 'Hind Siliguri', 'sans-serif'],
       },
     },
   },

@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://arthoverse.vercel.app' }
 };
 import { getPosts, getCategories } from '@/lib/db';
+import { categoryDotClass } from '@/lib/categoryTokens';
 import PostCard from '@/components/blog/PostCard';
 import HeroField from '@/components/design/HeroField';
 import AdSenseSlot from '@/components/monetization/AdSenseSlot';
@@ -70,17 +71,22 @@ export default async function HomePage() {
             </p>
           </div>
 
+          {/* Hero category chips — ONE accent family (Artho Blue) per the
+              brand rule "one accent per viewport" (F-08). Previously four
+              accents sat side by side: emerald, pink, blue, orange — pink
+              and orange are not brand hues at all. Links, icons and copy
+              are unchanged; only the colour classes. */}
           <div className="relative z-10 flex flex-wrap items-center justify-center md:justify-end gap-2 text-xs shrink-0 max-w-md">
             <Link
               href="/category/make-money-online"
-              className="px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 font-semibold transition flex items-center gap-1.5"
+              className="px-3 py-2 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 font-semibold transition flex items-center gap-1.5"
             >
               <Banknote className="w-3.5 h-3.5" />
               <span>Make Money</span>
             </Link>
             <Link
               href="/category/jobs-abroad-visa"
-              className="px-3 py-2 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 text-pink-400 border border-pink-500/20 font-semibold transition flex items-center gap-1.5"
+              className="px-3 py-2 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 font-semibold transition flex items-center gap-1.5"
             >
               <Plane className="w-3.5 h-3.5" />
               <span>Jobs Abroad</span>
@@ -94,7 +100,7 @@ export default async function HomePage() {
             </Link>
             <Link
               href="/category/gadgets-hardware"
-              className="px-3 py-2 rounded-xl bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border border-orange-500/20 font-semibold transition flex items-center gap-1.5"
+              className="px-3 py-2 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 font-semibold transition flex items-center gap-1.5"
             >
               <Smartphone className="w-3.5 h-3.5" />
               <span>Gadgets</span>
@@ -178,8 +184,12 @@ export default async function HomePage() {
           <aside className="lg:col-span-4 space-y-8">
             {/* Trending News Widget */}
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs">
-              <div className="flex items-center space-x-2 text-rose-500 font-bold text-sm mb-4">
-                <Flame className="w-4 h-4 fill-rose-500" />
+              {/* Trending label contrast (F-01): rose-500 #f43f5e on white is
+                  3.67:1 — fails AA. rose-600 #E11D48 (the Trending Rose
+                  token) is 4.5:1+ in light mode; rose-400 keeps dark mode
+                  passing on the dark sidebar. */}
+              <div className="flex items-center space-x-2 text-rose-600 dark:text-rose-400 font-bold text-sm mb-4">
+                <Flame className="w-4 h-4 fill-rose-600 dark:fill-rose-400" />
                 <h3 className="uppercase tracking-wider text-xs">Trending This Week</h3>
               </div>
               <div className="space-y-4 divide-y divide-slate-100 dark:divide-slate-800">
@@ -197,8 +207,11 @@ export default async function HomePage() {
                         <h4 className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition leading-snug line-clamp-2">
                           {p.title}
                         </h4>
-                        <span className="text-[11px] text-slate-400 mt-1 block">
-                          {p.reading_time} • {p.view_count || 100} views
+                        {/* F-01: lightest small text in light mode is
+                            slate-500 (4.76:1), not slate-400 (2.56:1);
+                            slate-400 stays for dark mode (7.30:1 on ink). */}
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">
+                          {p.reading_time}{p.view_count ? ` • ${p.view_count} ${p.view_count === 1 ? 'view' : 'views'}` : ''}
                         </span>
                       </div>
                     </div>
@@ -220,9 +233,11 @@ export default async function HomePage() {
                     className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition group text-xs text-slate-700 dark:text-slate-300"
                   >
                     <div className="flex items-center space-x-2.5">
+                      {/* Category dot from the brand token map
+                          (src/lib/categoryTokens.ts), not the DB colour —
+                          F-07: DB colours carried 7 off-brand hues. */}
                       <div
-                        className="w-2.5 h-2.5 rounded-full"
-                        style={{ backgroundColor: cat.color || '#3b82f6' }}
+                        className={`w-2.5 h-2.5 rounded-full ${categoryDotClass(cat.slug)}`}
                       />
                       <span className="font-medium group-hover:text-blue-600 dark:group-hover:text-blue-400">
                         {cat.name}

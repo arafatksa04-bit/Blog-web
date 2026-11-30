@@ -18,6 +18,7 @@ import ComparisonTable from '@/components/monetization/ComparisonTable';
 import ShareButtons from '@/components/blog/ShareButtons';
 import CommentsSection from '@/components/blog/CommentsSection';
 import JsonLd from '@/components/seo/JsonLd';
+import { categoryDotClass } from '@/lib/categoryTokens';
 
 interface PostPageProps {
   params: {
@@ -227,9 +228,8 @@ export default async function SinglePostPage({ params }: PostPageProps) {
         <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex items-center space-x-3">
             {post.category && (
-              <span 
-                className="px-3 py-1 rounded-full text-xs font-bold text-white shadow-xs"
-                style={{ backgroundColor: post.category.color || '#3b82f6' }}
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-bold text-white shadow-xs ${categoryDotClass(post.category.slug || '')}`}
               >
                 {post.category.name}
               </span>
@@ -245,10 +245,12 @@ export default async function SinglePostPage({ params }: PostPageProps) {
               <Clock className="w-3.5 h-3.5" />
               <span>{post.reading_time}</span>
             </span>
-            <span className="flex items-center gap-1.5">
-              <Eye className="w-3.5 h-3.5" />
-              <span>{post.view_count || 1} views</span>
-            </span>
+            {post.view_count ? (
+              <span className="flex items-center gap-1.5">
+                <Eye className="w-3.5 h-3.5" />
+                <span>{post.view_count} {post.view_count === 1 ? 'view' : 'views'}</span>
+              </span>
+            ) : null}
           </div>
         </div>
 

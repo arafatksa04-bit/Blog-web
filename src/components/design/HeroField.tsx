@@ -11,7 +11,10 @@ import { useEffect, useRef } from 'react';
 //
 // Seeded (mulberry32) so seed 2026 always draws the same field. Colour is
 // earned from behaviour: steady lanes draw Artho blue, fast particles flare
-// cyan, and a particle that crosses a lane boundary draws one amber segment.
+// brighter blue, and a particle that crosses a lane boundary draws one
+// amber segment (Affiliate Amber #D97706 — the only non-blue hue in the
+// field, per the one-accent-per-viewport brand rule). No cyan, no violet:
+// both sat outside the brand palette.
 
 function mulberry32(seed: number) {
   let a = seed >>> 0;
@@ -86,7 +89,8 @@ export default function HeroField({ seed = 2026 }: HeroFieldProps) {
             ctx.stroke();
             ctx.beginPath();
             ctx.moveTo(x, y);
-            ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)';
+            // Affiliate Amber #D97706 (brand `affiliate` token).
+            ctx.strokeStyle = 'rgba(217, 119, 6, 0.85)';
             ctx.lineWidth = 1.4;
             ctx.lineTo(x + 5, y + Math.sin(angle) * 5);
             ctx.stroke();
@@ -97,9 +101,10 @@ export default function HeroField({ seed = 2026 }: HeroFieldProps) {
             ctx.lineTo(x, y);
           }
         }
-        // Stroke whatever tail remains (blue, or cyan for fast particles).
+        // Stroke whatever tail remains (blue, or brighter brand blue for
+        // fast particles — brand.500 #3b82f6, not cyan #22d3ee).
         ctx.strokeStyle = fast
-          ? 'rgba(34, 211, 238, 0.5)'
+          ? 'rgba(59, 130, 246, 0.55)'
           : 'rgba(96, 165, 250, 0.4)';
         ctx.lineWidth = 1;
         ctx.stroke();

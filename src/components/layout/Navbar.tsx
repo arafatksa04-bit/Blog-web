@@ -20,6 +20,7 @@ export default function Navbar() {
   const { lang, setLang, t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [catMenuOpen, setCatMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [categories, setCategories] = useState<Category[]>([]);
   const [latestTitle, setLatestTitle] = useState('');
@@ -87,7 +88,7 @@ export default function Navbar() {
               {latestTitle ||
                 (lang === 'bn'
                   ? 'এআই ল্যাপটপ এবং অ্যাডসেন্স অপটিমাইজেশন গাইডলাইন প্রকাশিত হয়েছে'
-                  : 'M4 Max AI Benchmarks & Google AdSense High CPC Blueprint Released')}
+                  : 'Latest guides on money, tech & jobs abroad')}
             </span>
           </div>
 
@@ -145,18 +146,54 @@ export default function Navbar() {
                   {t('blog')}
                 </Link>
 
-                {/* Categories Dropdown */}
-                <div className="relative group">
-                  <button className="px-3 py-2 rounded-lg hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1">
+                {/* Categories Dropdown — keyboard-accessible (F-02).
+                    Was hover-only: no aria-expanded, no focus-within, so
+                    keyboard and touch users could never open it. Now the
+                    button toggles with aria-expanded, the panel also opens
+                    on focus-within, Escape closes it, and focus leaving
+                    the whole dropdown closes it. Layout/links/copy
+                    unchanged. */}
+                <div
+                  className="relative group"
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                      setCatMenuOpen(false);
+                    }
+                  }}
+                >
+                  <button
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded={catMenuOpen}
+                    onClick={() => setCatMenuOpen((open) => !open)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') setCatMenuOpen(false);
+                    }}
+                    className="px-3 py-2 rounded-lg hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1"
+                  >
                     <span>{t('categories')}</span>
-                    <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition duration-200" />
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 text-slate-400 transition duration-200 ${
+                        catMenuOpen ? 'rotate-180' : 'group-hover:rotate-180'
+                      }`}
+                    />
                   </button>
-                  <div className="absolute top-full left-0 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-150 z-50">
+                  <div
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') setCatMenuOpen(false);
+                    }}
+                    className={`absolute top-full left-0 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl py-2 transition duration-150 z-50 ${
+                      catMenuOpen
+                        ? 'opacity-100 visible'
+                        : 'opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible'
+                    }`}
+                  >
                     {categories.length > 0 ? (
                       categories.map((c) => (
                         <Link
                           key={c.id}
                           href={`/category/${c.slug}`}
+                          onClick={() => setCatMenuOpen(false)}
                           className="px-4 py-2 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-between text-slate-700 dark:text-slate-300"
                         >
                           <span>{lang === 'bn' ? c.name_bn || c.name : c.name}</span>
@@ -173,13 +210,13 @@ export default function Navbar() {
 
                 <Link
                   href="/category/make-money-online"
-                  className="px-3 py-2 rounded-lg hover:text-emerald-500 text-xs font-semibold text-emerald-600 dark:text-emerald-400"
+                  className="px-3 py-2 rounded-lg hover:text-blue-500 text-xs font-semibold text-blue-600 dark:text-blue-400"
                 >
                   {lang === 'bn' ? 'অনলাইন আয়' : 'Make Money'}
                 </Link>
                 <Link
                   href="/category/jobs-abroad-visa"
-                  className="px-3 py-2 rounded-lg hover:text-pink-500 text-xs font-semibold text-pink-600 dark:text-pink-400"
+                  className="px-3 py-2 rounded-lg hover:text-blue-500 text-xs font-semibold text-blue-600 dark:text-blue-400"
                 >
                   {lang === 'bn' ? 'বিদেশে চাকরি' : 'Jobs Abroad'}
                 </Link>
@@ -293,6 +330,7 @@ export default function Navbar() {
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label={lang === 'bn' ? 'নিবন্ধ খুঁজুন' : 'Search articles'}
                   placeholder={lang === 'bn' ? 'ল্যাপটপ, এআই মডেল, অ্যাডসেন্স টিপস খুঁজুন...' : 'Search laptops, AI models, AdSense blueprints, gadgets...'}
                   className="w-full pl-11 pr-24 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-blue-500 dark:text-white"
                 />
@@ -310,7 +348,7 @@ export default function Navbar() {
                 {lang === 'bn' ? 'জনপ্রিয় অনুসন্ধান' : 'Popular Searches'}
               </span>
               <div className="flex flex-wrap gap-2">
-                {['M4 Max Laptops', 'AdSense High CPC', 'Sony WH-1000XM5', 'Cursor AI Pro', 'Affiliate Blueprint'].map((term) => (
+                {['Earn Money Online', 'AdSense High CPC', 'Sony WH-1000XM5', 'Cursor AI Pro', 'Affiliate Blueprint'].map((term) => (
                   <button
                     key={term}
                     onClick={() => {

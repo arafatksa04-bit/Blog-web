@@ -66,6 +66,7 @@ export default function Footer() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              aria-label={lang === 'bn' ? 'ইমেইল ঠিকানা' : 'Email address'}
               placeholder={t('email_placeholder')}
               required
               className="flex-1 px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500"

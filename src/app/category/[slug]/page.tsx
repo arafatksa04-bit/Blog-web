@@ -72,7 +72,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       {/* Category Header Hero */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-6">
-        <div className="rounded-3xl bg-gradient-to-r from-blue-900/30 via-slate-900 to-indigo-950/40 border border-slate-800 p-8 sm:p-10 shadow-xl">
+        {/* Category hero — solid Ink, not the old blue→indigo gradient
+            (F-11: the brand bans purple gradients; `bg-ink` is the token). */}
+        <div className="rounded-3xl bg-ink border border-slate-800 p-8 sm:p-10 shadow-xl">
           <div className="flex items-center space-x-2 text-blue-400 font-bold text-xs uppercase tracking-wider mb-3">
             <Folder className="w-4 h-4" />
             <span>Category Hub</span>
@@ -154,7 +156,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                     }`}
                   >
                     <span>{c.name}</span>
-                    <span className="text-[10px] text-slate-400">
+                    {/* F-01: lightest small text in light mode is slate-500
+                        (4.76:1), not slate-400 (2.56:1); slate-400 stays
+                        for dark mode (7.30:1 on ink). */}
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400">
                       {c.post_count || 0}
                     </span>
                   </Link>

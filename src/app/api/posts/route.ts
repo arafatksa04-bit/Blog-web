@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
     // Auto-generate SEO fields if not provided by the agent
     const content = body.content || '';
     const excerpt = body.excerpt || extractMetaDescription(content, 160);
-    const seo_title = body.seo_title || `${body.title} | ArthoVerse`;
+    const seo_title = body.seo_title || body.title;
     const meta_description = body.meta_description || excerpt;
     const reading_time = body.reading_time || calculateReadingTime(content);
 

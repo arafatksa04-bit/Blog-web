@@ -4,6 +4,9 @@ import React, { useState } from 'react';
 import { MessageSquare, Send, Check, User } from 'lucide-react';
 import { Comment } from '@/types';
 import { useLanguage } from '@/components/LanguageContext';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 
 interface CommentsSectionProps {
   postId: string;
@@ -72,25 +75,23 @@ export default function CommentsSection({ postId, initialComments = [] }: Commen
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                 {t('your_name')} *
               </label>
-              <input
+              <Input
                 type="text"
                 required
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
                 placeholder="e.g. Alex Rahman"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:border-blue-500 dark:text-white"
               />
             </div>
             <div>
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                 {t('your_email')} (will not be published)
               </label>
-              <input
+              <Input
                 type="email"
                 value={authorEmail}
                 onChange={(e) => setAuthorEmail(e.target.value)}
                 placeholder="alex@example.com"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:border-blue-500 dark:text-white"
               />
             </div>
           </div>
@@ -99,13 +100,12 @@ export default function CommentsSection({ postId, initialComments = [] }: Commen
             <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
               {lang === 'bn' ? 'আপনার মন্তব্য বা মতামত' : 'Your Thought or Question'} *
             </label>
-            <textarea
+            <Textarea
               rows={4}
               required
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder={lang === 'bn' ? 'আলোচনায় অংশ নিন...' : 'Write your comment here...'}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:border-blue-500 dark:text-white"
             />
           </div>
 
@@ -117,14 +117,14 @@ export default function CommentsSection({ postId, initialComments = [] }: Commen
               </span>
             ) : <span />}
 
-            <button
+            <Button
               type="submit"
               disabled={loading}
-              className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center space-x-1.5 disabled:opacity-50"
+              className="px-5 py-2.5 text-xs"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{loading ? 'Posting...' : t('submit_comment')}</span>
-            </button>
+            </Button>
           </div>
         </form>
       </div>
@@ -145,7 +145,7 @@ export default function CommentsSection({ postId, initialComments = [] }: Commen
                   <span className="font-bold text-slate-900 dark:text-white text-sm">
                     {comment.author_name}
                   </span>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
                     {new Date(comment.created_at).toLocaleDateString(
                       lang === 'bn' ? 'bn-BD' : 'en-US',
                       { month: 'short', day: 'numeric', year: 'numeric' }
@@ -159,7 +159,7 @@ export default function CommentsSection({ postId, initialComments = [] }: Commen
             </div>
           ))
         ) : (
-          <div className="text-center py-8 text-slate-400 text-xs">
+          <div className="text-center py-8 text-slate-500 dark:text-slate-400 text-xs">
             {lang === 'bn'
               ? 'এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি আপনিই করুন!'
               : 'No comments yet. Be the first to share your thoughts!'}

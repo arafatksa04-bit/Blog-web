@@ -4,6 +4,7 @@ import React from 'react';
 import { Star, CheckCircle, XCircle, ExternalLink, Award } from 'lucide-react';
 import { AffiliateProduct } from '@/types';
 import { useLanguage } from '@/components/LanguageContext';
+import { buttonVariants } from '@/components/ui/button';
 
 interface ProductCardProps {
   product: AffiliateProduct;
@@ -16,7 +17,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     <div className="my-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md hover:shadow-lg transition overflow-hidden">
       {/* Badge Header if exists */}
       {product.badge && (
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-1.5 text-white text-xs font-bold flex items-center space-x-1.5">
+        <div className="bg-brand-600 px-4 py-1.5 text-white text-xs font-bold flex items-center space-x-1.5">
           <Award className="w-3.5 h-3.5" />
           <span>{product.badge}</span>
         </div>
@@ -113,14 +114,16 @@ export default function ProductCard({ product }: ProductCardProps) {
 
             {/* CTA Button */}
             <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
                 {lang === 'bn' ? 'মূল্য ও স্টক পরিবর্তনশীল' : 'Prices & availability subject to change'}
               </span>
               <a
                 href={product.affiliate_url}
                 target="_blank"
                 rel="nofollow noopener sponsored"
-                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold text-xs shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5"
+                // Solid brand blue via the Button primitive: the old
+                // blue→indigo gradient is banned by the brand rules (audit F-11).
+                className={buttonVariants({ className: 'px-5 py-2.5 text-xs shadow-md hover:shadow-lg hover:-translate-y-0.5' })}
               >
                 <span>{lang === 'bn' ? 'বর্তমান মূল্য দেখুন' : 'Check Best Price'}</span>
                 <ExternalLink className="w-3.5 h-3.5" />

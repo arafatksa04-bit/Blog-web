@@ -6,14 +6,24 @@ import { Clock, Eye, Calendar, ArrowRight, Flame, Award } from 'lucide-react';
 import { Post } from '@/types';
 import { optimizedImageUrl } from '@/lib/seo';
 import { useLanguage } from '@/components/LanguageContext';
+import { Badge } from '@/components/ui/badge';
 
 interface PostCardProps {
   post: Post;
   variant?: 'standard' | 'featured' | 'compact' | 'horizontal';
+  /**
+   * Heading level for the card title. Defaults to `h2`: list pages
+   * (homepage, category, blog index, search) sit directly under the
+   * page H1, and the audit found category pages jumping H1 → H3 with
+   * no h2 (F-05). Pass `h3` only when the card is nested under an H2
+   * section heading. The `featured` variant always renders h2.
+   */
+  headingLevel?: 'h2' | 'h3';
 }
 
-export default function PostCard({ post, variant = 'standard' }: PostCardProps) {
+export default function PostCard({ post, variant = 'standard', headingLevel = 'h2' }: PostCardProps) {
   const { lang, t } = useLanguage();
+  const TitleTag = headingLevel;
 
   const title = (lang === 'bn' && post.title_bn) ? post.title_bn : post.title;
   const excerpt = (lang === 'bn' && post.excerpt_bn) ? post.excerpt_bn : post.excerpt;
@@ -42,15 +52,15 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
           
           {/* Featured pill */}
           <div className="absolute top-4 left-4 flex gap-2">
-            <span className="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1 shadow-lg">
+            <Badge className="gap-1 px-3 py-1 text-xs uppercase tracking-wider shadow-lg">
               <Award className="w-3.5 h-3.5" />
               <span>{t('featured')}</span>
-            </span>
+            </Badge>
             {post.is_trending && (
-              <span className="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1 shadow-lg">
+              <Badge variant="trending" className="gap-1 px-3 py-1 text-xs uppercase tracking-wider shadow-lg">
                 <Flame className="w-3.5 h-3.5" />
                 <span>Hot</span>
-              </span>
+              </Badge>
             )}
           </div>
         </div>
@@ -89,10 +99,14 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
                 <Clock className="w-3.5 h-3.5" />
                 <span>{post.reading_time}</span>
               </span>
-              <span className="flex items-center gap-1">
-                <Eye className="w-3.5 h-3.5" />
-                <span>{post.view_count || 1}</span>
-              </span>
+              {/* Views shown only when a real count exists — never a
+                  placeholder (audit F-10: `view_count || 1` invented "1 views"). */}
+              {post.view_count ? (
+                <span className="flex items-center gap-1">
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>{post.view_count}</span>
+                </span>
+              ) : null}
             </div>
           </div>
         </div>
@@ -125,13 +139,13 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
                   {lang === 'bn' ? post.category.name_bn || post.category.name : post.category.name}
                 </Link>
               )}
-              <span className="text-slate-400 text-[11px]">{formattedDate}</span>
+              <span className="text-slate-500 dark:text-slate-400 text-[11px]">{formattedDate}</span>
             </div>
 
             <Link href={postUrl} className="block group">
-              <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition line-clamp-2 leading-snug">
+              <TitleTag className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition line-clamp-2 leading-snug">
                 {title}
-              </h3>
+              </TitleTag>
             </Link>
 
             <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
@@ -139,15 +153,18 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
             </p>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+          <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
             <span className="flex items-center gap-1">
               <Clock className="w-3 h-3" />
               <span>{post.reading_time}</span>
             </span>
-            <span className="flex items-center gap-1">
-              <Eye className="w-3 h-3" />
-              <span>{post.view_count || 1} views</span>
-            </span>
+            {/* Views shown only when a real count exists (audit F-10). */}
+            {post.view_count ? (
+              <span className="flex items-center gap-1">
+                <Eye className="w-3 h-3" />
+                <span>{post.view_count === 1 ? '1 view' : `${post.view_count} views`}</span>
+              </span>
+            ) : null}
           </div>
         </div>
       </div>
@@ -171,29 +188,29 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
 
         <div className="absolute top-3 left-3 flex gap-1.5">
           {post.category && (
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white shadow-md bg-blue-600">
+            <Badge size="sm">
               {lang === 'bn' ? post.category.name_bn || post.category.name : post.category.name}
-            </span>
+            </Badge>
           )}
           {post.is_trending && (
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold text-white shadow-md bg-rose-600 flex items-center gap-0.5">
+            <Badge variant="trending" size="sm" className="gap-0.5 px-2 py-0.5">
               <Flame className="w-3 h-3" />
               <span>HOT</span>
-            </span>
+            </Badge>
           )}
         </div>
 
         {post.affiliate_links && post.affiliate_links.length > 0 && (
-          <span className="absolute bottom-3 right-3 text-[10px] bg-slate-900/80 backdrop-blur text-amber-300 px-2 py-0.5 rounded font-semibold border border-amber-500/30">
+          <Badge variant="affiliate" size="sm" className="absolute bottom-3 right-3 px-2 py-0.5 font-semibold">
             Reviews & Deals
-          </span>
+          </Badge>
         )}
       </div>
 
       {/* Card Content */}
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div className="space-y-2.5">
-          <div className="flex items-center justify-between text-[11px] text-slate-400">
+          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
             <span className="flex items-center gap-1">
               <Calendar className="w-3 h-3" />
               <span>{formattedDate}</span>
@@ -205,9 +222,9 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
           </div>
 
           <Link href={postUrl} className="block">
-            <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition line-clamp-2 leading-snug">
+            <TitleTag className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition line-clamp-2 leading-snug">
               {title}
-            </h3>
+            </TitleTag>
           </Link>
 
           <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
@@ -218,10 +235,15 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
         {/* Footer — date already shown in the meta row above; footer shows
             views + the read-more action instead of repeating the date. */}
         <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <div className="flex items-center space-x-1.5 text-xs text-slate-500 dark:text-slate-400">
-            <Eye className="w-3.5 h-3.5 text-slate-500" />
-            <span>{post.view_count || 1} views</span>
-          </div>
+          {/* Views shown only when a real count exists (audit F-10). */}
+          {post.view_count ? (
+            <div className="flex items-center space-x-1.5 text-xs text-slate-500 dark:text-slate-400">
+              <Eye className="w-3.5 h-3.5 text-slate-500" />
+              <span>{post.view_count === 1 ? '1 view' : `${post.view_count} views`}</span>
+            </div>
+          ) : (
+            <span />
+          )}
 
           <Link
             href={postUrl}
