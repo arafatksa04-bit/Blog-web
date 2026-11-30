@@ -1,9 +1,27 @@
 import type { Metadata } from 'next';
+import { Inter, Sora } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageContext';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import AnalyticsTracker from '@/components/analytics/AnalyticsTracker';
+
+// Display face (headlines, card titles) + body face. Previously the
+// tailwind config referenced var(--font-inter) but no font was ever loaded,
+// so the whole site silently fell back to the system stack.
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const sora = Sora({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+});
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://arthoverse.vercel.app').replace(/\/$/, '');
 
@@ -110,7 +128,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${sora.variable}`}>
       <head>
         {/* Organization & WebSite JSON-LD */}
         <script
@@ -125,6 +143,15 @@ export default function RootLayout({
             crossOrigin="anonymous"
           />
         )}
+        {/* Theme init (class-driven dark mode): runs before paint so there is
+            no light/dark flash. Previously globals.css switched the body on
+            prefers-color-scheme while Tailwind waited for a .dark class that
+            nothing ever set — dark OS + light components. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('arthoverse-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})();`,
+          }}
+        />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-blue-500 selection:text-white">
         <LanguageProvider>

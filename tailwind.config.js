@@ -9,6 +9,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        ink: '#0B1220',
         brand: {
           50: '#eff6ff',
           100: '#dbeafe',
@@ -32,6 +33,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Noto Sans Bengali', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
         bengali: ['Noto Sans Bengali', 'Hind Siliguri', 'sans-serif'],
       },
     },

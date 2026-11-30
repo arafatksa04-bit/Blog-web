@@ -7,7 +7,11 @@ import {
   TrendingUp, 
   ArrowRight, 
   Award,
-  Globe2
+  Globe2,
+  Banknote,
+  Plane,
+  Bot,
+  Smartphone
 } from 'lucide-react';
 
 // Homepage self-canonical (the root layout deliberately sets no global
@@ -17,6 +21,7 @@ export const metadata: Metadata = {
 };
 import { getPosts, getCategories } from '@/lib/db';
 import PostCard from '@/components/blog/PostCard';
+import HeroField from '@/components/design/HeroField';
 import AdSenseSlot from '@/components/monetization/AdSenseSlot';
 import ComparisonTable from '@/components/monetization/ComparisonTable';
 import { initialPosts } from '@/data/seedData';
@@ -47,44 +52,52 @@ export default async function HomePage() {
 
       {/* 3-Second Brand Hero Statement */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
-        <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 p-6 sm:p-8 shadow-xl text-center sm:text-left flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
+        <div className="relative overflow-hidden rounded-3xl bg-ink border border-slate-800 p-6 sm:p-8 shadow-xl text-left flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Generative "Flow Ledger" field — one quiet visual moment,
+              drawn once behind the copy, never animated. */}
+          <HeroField seed={2026} />
+          <div className="relative z-10 space-y-3 max-w-2xl">
+            <div className="h-[3px] w-12 rounded bg-blue-500" aria-hidden="true" />
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Independent Tech, Income &amp; Career Lab</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-              Make Money, Learn Tech, <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-cyan-400">Live Better.</span>
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+              Make Money, Learn Tech, Live Better.
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               Empirical playbooks for Google AdSense monetization, AI automation, high-paying tech jobs abroad, and verified hardware benchmarks. Written natively in English &amp; বাংলা.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2 text-xs shrink-0 max-w-md">
+          <div className="relative z-10 flex flex-wrap items-center justify-center md:justify-end gap-2 text-xs shrink-0 max-w-md">
             <Link
               href="/category/make-money-online"
               className="px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 font-semibold transition flex items-center gap-1.5"
             >
-              <span>💰 Make Money</span>
+              <Banknote className="w-3.5 h-3.5" />
+              <span>Make Money</span>
             </Link>
             <Link
               href="/category/jobs-abroad-visa"
               className="px-3 py-2 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 text-pink-400 border border-pink-500/20 font-semibold transition flex items-center gap-1.5"
             >
-              <span>✈️ Jobs Abroad</span>
+              <Plane className="w-3.5 h-3.5" />
+              <span>Jobs Abroad</span>
             </Link>
             <Link
               href="/category/technology-ai"
               className="px-3 py-2 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 font-semibold transition flex items-center gap-1.5"
             >
-              <span>🤖 AI &amp; Tech</span>
+              <Bot className="w-3.5 h-3.5" />
+              <span>AI &amp; Tech</span>
             </Link>
             <Link
               href="/category/gadgets-hardware"
               className="px-3 py-2 rounded-xl bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border border-orange-500/20 font-semibold transition flex items-center gap-1.5"
             >
-              <span>📱 Gadgets</span>
+              <Smartphone className="w-3.5 h-3.5" />
+              <span>Gadgets</span>
             </Link>
           </div>
         </div>
@@ -110,7 +123,7 @@ export default async function HomePage() {
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center space-x-2">
                 <TrendingUp className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
                   Latest Insights & Deep Dives
                 </h2>
               </div>
@@ -240,7 +253,7 @@ export default async function HomePage() {
                 <Award className="w-3.5 h-3.5" />
                 <span>Monetization & Buyer Guides</span>
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
                 Tested Hardware & Development Rigs
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2">
@@ -263,7 +276,7 @@ export default async function HomePage() {
             <div className="flex items-center space-x-2">
               <Globe2 className="w-5 h-5 text-indigo-500" />
               <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
                   বাংলা টেক ও অ্যাডসেন্স গাইড (Bengali Edition)
                 </h2>
                 <p className="text-xs text-slate-500">

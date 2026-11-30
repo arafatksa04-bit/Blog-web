@@ -68,7 +68,7 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
             )}
 
             <Link href={postUrl} className="block group">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white group-hover:text-blue-400 transition leading-tight">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white group-hover:text-blue-400 transition leading-tight">
                 {title}
               </h2>
             </Link>
@@ -129,7 +129,7 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
             </div>
 
             <Link href={postUrl} className="block group">
-              <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition line-clamp-2 leading-snug">
+              <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition line-clamp-2 leading-snug">
                 {title}
               </h3>
             </Link>
@@ -141,12 +141,12 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
 
           <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
             <span className="flex items-center gap-1">
-              <Calendar className="w-3 h-3 text-slate-500" />
-              <span>{formattedDate}</span>
-            </span>
-            <span className="flex items-center gap-1">
               <Clock className="w-3 h-3" />
               <span>{post.reading_time}</span>
+            </span>
+            <span className="flex items-center gap-1">
+              <Eye className="w-3 h-3" />
+              <span>{post.view_count || 1} views</span>
             </span>
           </div>
         </div>
@@ -205,7 +205,7 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
           </div>
 
           <Link href={postUrl} className="block">
-            <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition line-clamp-2 leading-snug">
+            <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition line-clamp-2 leading-snug">
               {title}
             </h3>
           </Link>
@@ -215,11 +215,12 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
           </p>
         </div>
 
-        {/* Footer */}
+        {/* Footer — date already shown in the meta row above; footer shows
+            views + the read-more action instead of repeating the date. */}
         <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center space-x-1.5 text-xs text-slate-500 dark:text-slate-400">
-            <Calendar className="w-3.5 h-3.5 text-slate-500" />
-            <span>{formattedDate}</span>
+            <Eye className="w-3.5 h-3.5 text-slate-500" />
+            <span>{post.view_count || 1} views</span>
           </div>
 
           <Link

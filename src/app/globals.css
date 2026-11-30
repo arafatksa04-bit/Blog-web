@@ -8,19 +8,40 @@
   --background-end-rgb: 248, 250, 252;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 248, 250, 252;
-    --background-start-rgb: 15, 23, 42;
-    --background-end-rgb: 2, 6, 23;
-  }
-}
+/* NOTE: the old @media (prefers-color-scheme: dark) block was removed
+   30 Nov 2026. It switched the body dark while Tailwind (darkMode: 'class')
+   waited for a .dark class nothing ever set — dark body, light components.
+   Dark mode is now class-driven: layout.tsx sets .dark from localStorage
+   or the OS preference before paint, and the navbar toggle flips it. */
 
 body {
   color: rgb(var(--foreground-rgb));
   background: rgb(var(--background-start-rgb));
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Bengali", sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus everywhere (accessibility floor). */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* Homepage hero generative field: canvas sits behind the hero content,
+   never intercepts input, never animates. */
+.hero-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-field {
+    display: none;
+  }
 }
 
 /* Article rich text typography */

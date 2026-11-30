@@ -10,7 +10,8 @@ import {
   X, 
   Flame, 
   ChevronDown,
-  Sparkles
+  Sun,
+  Moon
 } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageContext';
 import { Category } from '@/types';
@@ -21,10 +22,14 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [categories, setCategories] = useState<Category[]>([]);
+  const [latestTitle, setLatestTitle] = useState('');
+  const [isDark, setIsDark] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
   useEffect(() => {
+    // Reflect the class the theme-init script set before paint.
+    setIsDark(document.documentElement.classList.contains('dark'));
     fetch('/api/categories')
       .then((res) => res.json())
       .then((data) => {
@@ -33,7 +38,26 @@ export default function Navbar() {
         }
       })
       .catch(() => {});
+    // Ticker shows the newest published post, not a frozen claim.
+    fetch('/api/posts?limit=1')
+      .then((res) => res.json())
+      .then((data) => {
+        const first = Array.isArray(data.data) ? data.data[0] : null;
+        if (first?.title) setLatestTitle(first.title);
+      })
+      .catch(() => {});
   }, []);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    try {
+      localStorage.setItem('arthoverse-theme', next ? 'dark' : 'light');
+    } catch {
+      /* storage unavailable — theme still applies for this visit */
+    }
+  };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,9 +84,10 @@ export default function Navbar() {
               <span>{lang === 'bn' ? 'ট্রেন্ডিং ২০২৬' : 'Trending 2026'}</span>
             </span>
             <span className="text-slate-400 truncate">
-              {lang === 'bn'
-                ? 'এআই ল্যাপটপ এবং অ্যাডসেন্স অপটিমাইজেশন গাইডলাইন প্রকাশিত হয়েছে'
-                : 'M4 Max AI Benchmarks & Google AdSense High CPC Blueprint Released'}
+              {latestTitle ||
+                (lang === 'bn'
+                  ? 'এআই ল্যাপটপ এবং অ্যাডসেন্স অপটিমাইজেশন গাইডলাইন প্রকাশিত হয়েছে'
+                  : 'M4 Max AI Benchmarks & Google AdSense High CPC Blueprint Released')}
             </span>
           </div>
 
@@ -81,11 +106,18 @@ export default function Navbar() {
             {/* Logo */}
             <div className="flex items-center space-x-8">
               <Link href="/" className="flex items-center space-x-2.5">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
-                  <Sparkles className="w-5 h-5 text-white" />
-                </div>
+                {/* Real brand mark (public/icon.svg) — previously a generic
+                    Lucide Sparkles that matched nothing in the brand. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/icon.svg"
+                  alt="ArthoVerse"
+                  width={40}
+                  height={40}
+                  className="w-10 h-10 rounded-xl shadow-md shadow-blue-500/20"
+                />
                 <div>
-                  <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+                  <span className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                     Artho<span className="text-blue-600 dark:text-blue-400">Verse</span>
                   </span>
                   <span className="block text-[10px] uppercase font-bold tracking-widest text-slate-400 dark:text-slate-500 -mt-1">
@@ -156,6 +188,17 @@ export default function Navbar() {
 
             {/* Right Side Actions */}
             <div className="flex items-center space-x-3">
+              {/* Theme Toggle (light/dark) — previously no toggle existed
+                  and dark mode never worked (see layout.tsx theme-init). */}
+              <button
+                onClick={toggleTheme}
+                className="p-2 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition"
+                title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              >
+                {isDark ? <Sun className="w-4 h-4 sm:w-5 sm:h-5" /> : <Moon className="w-4 h-4 sm:w-5 sm:h-5" />}
+              </button>
+
               {/* Search Button */}
               <button
                 onClick={() => setSearchOpen(true)}

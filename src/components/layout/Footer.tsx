@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { 
-  Sparkles, 
   Mail, 
   Send, 
   Check, 
@@ -112,10 +111,16 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-md">
-                <Sparkles className="w-4 h-4 text-white" />
-              </div>
-              <span className="text-xl font-bold text-white tracking-tight">
+              {/* Real brand mark (public/icon.svg) — was a generic Sparkles. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/icon.svg"
+                alt="ArthoVerse"
+                width={36}
+                height={36}
+                className="w-9 h-9 rounded-xl shadow-md"
+              />
+              <span className="font-display text-xl font-bold text-white tracking-tight">
                 Artho<span className="text-blue-400">Verse</span>
               </span>
             </Link>

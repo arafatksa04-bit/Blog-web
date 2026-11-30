@@ -206,7 +206,7 @@ export default async function SinglePostPage({ params }: PostPageProps) {
           </Link>
         )}
 
-        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white leading-tight tracking-tight">
+        <h1 className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white leading-tight tracking-tight">
           {post.title}
         </h1>
 
