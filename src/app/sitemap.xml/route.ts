@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getPosts, getCategories } from '@/lib/db';
+import { escapeXml } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,7 +30,7 @@ export async function GET() {
   // Static Pages
   staticUrls.forEach((slug) => {
     xml += `  <url>
-    <loc>${siteUrl}${slug}</loc>
+    <loc>${escapeXml(siteUrl + slug)}</loc>
     <changefreq>daily</changefreq>
     <priority>${slug === '' ? '1.0' : '0.8'}</priority>
   </url>
@@ -39,7 +40,7 @@ export async function GET() {
   // Categories
   categories.forEach((cat) => {
     xml += `  <url>
-    <loc>${siteUrl}/category/${cat.slug}</loc>
+    <loc>${escapeXml(siteUrl)}/category/${escapeXml(cat.slug)}</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -51,14 +52,14 @@ export async function GET() {
     const postUrl = `${siteUrl}/blog/${post.slug}`;
     const lastMod = post.updated_at || post.published_at || new Date().toISOString();
     xml += `  <url>
-    <loc>${postUrl}</loc>
+    <loc>${escapeXml(postUrl)}</loc>
     <lastmod>${new Date(lastMod).toISOString()}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
 `;
     if (post.featured_image) {
       xml += `    <image:image>
-      <image:loc>${post.featured_image}</image:loc>
+      <image:loc>${escapeXml(post.featured_image)}</image:loc>
       <image:title><![CDATA[${post.title}]]></image:title>
     </image:image>
 `;

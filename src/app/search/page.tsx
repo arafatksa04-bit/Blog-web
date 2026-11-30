@@ -9,7 +9,11 @@ import AdSenseSlot from '@/components/monetization/AdSenseSlot';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Search Results'
+  title: 'Search Results',
+  // Search result pages are thin duplicates (hundreds of /search?q=<tag>
+  // URLs, all with the same title/description). Keep them usable for
+  // visitors but out of the search index.
+  robots: { index: false, follow: true }
 };
 
 interface SearchPageProps {

@@ -6,34 +6,70 @@ import { getPosts, getCategories } from '@/lib/db';
 import PostCard from '@/components/blog/PostCard';
 import AdSenseSlot from '@/components/monetization/AdSenseSlot';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// NOTE: this page reads searchParams (category/lang/q/page filters), so it
+// renders dynamically per request; revalidate is kept for fetch caching.
+export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: 'Blog & Technical Articles',
-  description: 'Explore in-depth articles on AI models, M4 Max hardware, AdSense blueprints, and affiliate revenue strategies.'
-};
+const PAGE_SIZE = 50;
+
+export async function generateMetadata({ searchParams }: BlogArchiveProps): Promise<Metadata> {
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://arthoverse.vercel.app').replace(/\/$/, '');
+  const page = Math.max(1, parseInt(searchParams?.page || '1', 10) || 1);
+  const canonical = page > 1 ? `${siteUrl}/blog?page=${page}` : `${siteUrl}/blog`;
+  const title = 'Blog & Technical Articles';
+  const description = 'Explore in-depth articles on AI, money online, jobs abroad, personal finance, and technology — written in English and Bengali.';
+  const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent('ArthoVerse Blog')}&category=${encodeURIComponent('All Articles')}`;
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: 'website',
+      url: canonical,
+      title,
+      description,
+      siteName: 'ArthoVerse',
+      images: [{ url: ogImage, width: 1200, height: 630, alt: 'ArthoVerse Blog' }]
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [ogImage] }
+  };
+}
 
 interface BlogArchiveProps {
   searchParams: {
     category?: string;
     lang?: string;
     q?: string;
+    page?: string;
   };
 }
 
 export default async function BlogPage({ searchParams }: BlogArchiveProps) {
   const { category, lang, q } = searchParams;
+  // Real pagination: ?page=2 used to return the same first 50 posts.
+  const page = Math.max(1, parseInt(searchParams.page || '1', 10) || 1);
+  const offset = (page - 1) * PAGE_SIZE;
 
   const { posts, total } = await getPosts({
     categorySlug: category,
     language: lang,
     search: q,
-    limit: 50,
+    limit: PAGE_SIZE,
+    offset,
     status: 'published'
   });
 
   const categories = await getCategories();
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const buildPageUrl = (p: number) => {
+    const params = new URLSearchParams();
+    if (category) params.set('category', category);
+    if (lang) params.set('lang', lang);
+    if (q) params.set('q', q);
+    if (p > 1) params.set('page', String(p));
+    const qs = params.toString();
+    return qs ? `/blog?${qs}` : '/blog';
+  };
 
   return (
     <div className="min-h-screen py-8">
@@ -124,6 +160,39 @@ export default async function BlogPage({ searchParams }: BlogArchiveProps) {
               Reset Filters
             </Link>
           </div>
+        )}
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <nav className="mt-10 flex items-center justify-center gap-2" aria-label="Blog pagination">
+            {page > 1 ? (
+              <Link
+                href={buildPageUrl(page - 1)}
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200"
+              >
+                ← Previous
+              </Link>
+            ) : (
+              <span className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-900 text-slate-400 cursor-not-allowed">
+                ← Previous
+              </span>
+            )}
+            <span className="px-3 py-2 text-xs text-slate-500">
+              Page {page} of {totalPages} ({total} articles)
+            </span>
+            {page < totalPages ? (
+              <Link
+                href={buildPageUrl(page + 1)}
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700"
+              >
+                Next →
+              </Link>
+            ) : (
+              <span className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-900 text-slate-400 cursor-not-allowed">
+                Next →
+              </span>
+            )}
+          </nav>
         )}
       </div>
     </div>

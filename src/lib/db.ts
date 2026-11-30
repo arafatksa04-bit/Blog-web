@@ -155,17 +155,27 @@ export async function getPosts(options: {
         query = query.contains('tags', [tag]);
       }
 
+      // Category filter MUST be applied in the database query, before .range().
+      // Filtering in memory after .range() returned the first N posts overall
+      // and then discarded the ones outside the category, so category pages
+      // showed the wrong posts and most posts were hidden from their own
+      // category (verified 30 Nov 2026: 56/106 posts hidden).
+      if (categorySlug) {
+        const categoryId = categoryIdForSlug(categorySlug);
+        if (!categoryId) {
+          return { posts: [], total: 0 };
+        }
+        query = query.eq('category_id', categoryId);
+      }
+
       query = query
         .order('published_at', { ascending: false })
         .range(offset, offset + limit - 1);
 
       const { data, count, error } = await query;
       if (!error && data) {
-        let posts = data as Post[];
-        if (categorySlug) {
-          posts = posts.filter(p => p.category?.slug === categorySlug);
-        }
-        return { posts, total: count || posts.length };
+        const posts = data as Post[];
+        return { posts, total: count ?? posts.length };
       }
     } catch (e) {
       console.warn('Supabase fetch failed, falling back to local DB:', e);
@@ -319,6 +329,21 @@ export function resolveCategoryId(raw?: string | null): string {
     return CATEGORY_MAP[lower];
   }
   return '11111111-1111-1111-1111-111111111111';
+}
+
+/**
+ * Map a category slug to its UUID, or null when the slug is unknown.
+ * Unlike resolveCategoryId (which defaults to Technology & AI for admin
+ * writes), a read must return NO posts for an unknown slug — never another
+ * category's posts.
+ */
+export function categoryIdForSlug(raw?: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(trimmed)) {
+    return trimmed;
+  }
+  return CATEGORY_MAP[trimmed.toLowerCase()] ?? null;
 }
 
 export async function getPostBySlug(slug: string, incrementView: boolean = true): Promise<Post | null> {

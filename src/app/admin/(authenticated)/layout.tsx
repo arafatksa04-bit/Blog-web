@@ -12,9 +12,12 @@ export default function AuthenticatedAdminLayout({
 }) {
   const cookieStore = cookies();
   const token = cookieStore.get('admin_token')?.value;
-  const validToken = process.env.ADMIN_SESSION_SECRET || 'ptp_sec_jwt_auth_session_9281749812739';
+  // No hardcoded fallback: if ADMIN_SESSION_SECRET is not configured, no
+  // session is valid (fail closed). The old fallback was a fixed string
+  // committed to the public repo, so anyone could forge an admin session.
+  const validToken = process.env.ADMIN_SESSION_SECRET;
 
-  if (!token || token !== validToken) {
+  if (!validToken || !token || token !== validToken) {
     redirect('/admin/login');
   }
 

@@ -10,6 +10,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { getPostBySlug, getPosts } from '@/lib/db';
+import { cleanSeoTitle, optimizedImageUrl, truncateMeta } from '@/lib/seo';
 import AdSenseSlot from '@/components/monetization/AdSenseSlot';
 import AffiliateDisclosure from '@/components/monetization/AffiliateDisclosure';
 import ProductCard from '@/components/monetization/ProductCard';
@@ -24,8 +25,11 @@ interface PostPageProps {
   };
 }
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// ISR: pages revalidate at most hourly, and /api/posts revalidates on demand
+// (revalidatePath) whenever a post is created or updated, so new edits still
+// appear immediately. Previously force-dynamic + revalidate=0 meant every
+// request hit Supabase 2-3 times with no caching (TTFB 1-2.8 s measured).
+export const revalidate = 3600;
 
 // Dynamic Next.js SEO Metadata Generation
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
@@ -37,8 +41,12 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://arthoverse.vercel.app').replace(/\/$/, '');
   const postUrl = `${siteUrl}/blog/${post.slug}`;
   const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(post.title)}&category=${encodeURIComponent(post.category?.name || 'ArthoVerse')}`;
-  const title = post.seo_title || `${post.title} | ArthoVerse`;
-  const description = post.meta_description || post.excerpt;
+  // Stored seo_title values may end in "| ProTechPulse" (dead brand) or
+  // "| ArthoVerse". The layout title template appends "| ArthoVerse" once,
+  // so strip any stored suffix here — otherwise titles render doubled
+  // ("... | ProTechPulse | ArthoVerse", verified live 30 Nov 2026).
+  const title = cleanSeoTitle(post.seo_title) || post.title;
+  const description = truncateMeta(post.meta_description || post.excerpt);
 
   return {
     title,
@@ -255,9 +263,12 @@ export default async function SinglePostPage({ params }: PostPageProps) {
         <div className="rounded-2xl overflow-hidden shadow-xl bg-slate-900 max-h-[500px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={post.featured_image}
+            src={optimizedImageUrl(post.featured_image, 1200)}
             alt={post.alt_text || post.title}
             className="w-full h-full object-cover"
+            loading="eager"
+            width={1200}
+            height={630}
           />
         </div>
         {post.alt_text && (

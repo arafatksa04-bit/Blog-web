@@ -5,7 +5,8 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy & Cookie Disclosures',
-  description: 'Official privacy policy for ArthoVerse covering Google Analytics 4, Vercel Web Analytics, Google AdSense cookies, and visitor privacy protections.'
+  description: 'Official privacy policy for ArthoVerse covering Google Analytics 4, Vercel Web Analytics, Google AdSense cookies, and visitor privacy protections.',
+  alternates: { canonical: 'https://arthoverse.vercel.app/privacy-policy' }
 };
 
 export default function PrivacyPolicyPage() {

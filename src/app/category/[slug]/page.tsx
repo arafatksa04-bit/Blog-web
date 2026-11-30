@@ -13,25 +13,33 @@ interface CategoryPageProps {
   };
 }
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const category = await getCategoryBySlug(params.slug);
   if (!category) {
-    return { title: 'Category Not Found | ArthoVerse' };
+    return { title: 'Category Not Found' };
   }
 
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://arthoverse.vercel.app').replace(/\/$/, '');
-  const title = `${category.name} - Guides & Reviews | ArthoVerse`;
+  // No "| ArthoVerse" suffix here — the layout title template appends it once.
+  const title = `${category.name} - Guides & Reviews`;
   const description = category.description || `Read the latest articles on ${category.name} at ArthoVerse.`;
   const url = `${siteUrl}/category/${category.slug}`;
+  const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(category.name)}&category=${encodeURIComponent(category.name)}`;
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'website', url, title, description, siteName: 'ArthoVerse' },
-    twitter: { card: 'summary_large_image', title, description }
+    openGraph: {
+      type: 'website',
+      url,
+      title,
+      description,
+      siteName: 'ArthoVerse',
+      images: [{ url: ogImage, width: 1200, height: 630, alt: category.name }]
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [ogImage] }
   };
 }
 

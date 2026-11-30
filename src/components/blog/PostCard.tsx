@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Clock, Eye, Calendar, ArrowRight, Flame, Award } from 'lucide-react';
 import { Post } from '@/types';
+import { optimizedImageUrl } from '@/lib/seo';
 import { useLanguage } from '@/components/LanguageContext';
 
 interface PostCardProps {
@@ -30,9 +31,12 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
         <div className="relative w-full lg:w-3/5 h-72 sm:h-96 lg:h-auto overflow-hidden bg-slate-950">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={post.featured_image}
+            src={optimizedImageUrl(post.featured_image, 1200)}
             alt={post.alt_text || post.title}
             className="w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-out"
+            loading="eager"
+            width={1200}
+            height={630}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent lg:hidden" />
           
@@ -102,9 +106,12 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
         <div className="w-full sm:w-52 h-44 sm:h-auto shrink-0 relative overflow-hidden bg-slate-100 dark:bg-slate-800">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={post.featured_image}
+            src={optimizedImageUrl(post.featured_image, 400)}
             alt={post.alt_text || post.title}
             className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            loading="lazy"
+            width={400}
+            height={300}
           />
         </div>
         <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
@@ -154,9 +161,12 @@ export default function PostCard({ post, variant = 'standard' }: PostCardProps) 
       <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-slate-100 dark:bg-slate-800">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={post.featured_image}
+          src={optimizedImageUrl(post.featured_image, 800)}
           alt={post.alt_text || post.title}
           className="w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-out"
+          loading="lazy"
+          width={800}
+          height={450}
         />
 
         <div className="absolute top-3 left-3 flex gap-1.5">

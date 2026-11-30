@@ -44,6 +44,21 @@ Allow: /
 User-agent: Claude-Web
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
@@ -63,6 +78,7 @@ User-agent: Meta-ExternalAgent
 Allow: /
 
 # Sitemaps & LLM Context
+# Machine-readable article index for AI systems: /llms.txt (full text: /llms-full.txt)
 Sitemap: ${siteUrl}/sitemap.xml
 `;
 

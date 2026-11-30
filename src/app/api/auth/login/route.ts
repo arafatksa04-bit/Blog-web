@@ -29,12 +29,25 @@ export async function POST(req: NextRequest) {
     const isMatch =
       expectedPassword &&
       password === expectedPassword &&
-      (email === ADMIN_EMAIL || email === 'admin@arthoverse.com' || email === 'admin@protechpulse.com');
+      email === ADMIN_EMAIL;
 
     if (isMatch) {
       resetLoginAttempts(ip);
 
-      const token = process.env.ADMIN_SESSION_SECRET || 'ptp_sec_jwt_auth_session_9281749812739';
+      // No hardcoded fallback: if ADMIN_SESSION_SECRET is not configured,
+      // refuse to issue a session (fail closed).
+      const sessionSecret = process.env.ADMIN_SESSION_SECRET;
+      if (!sessionSecret) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: 'Server misconfiguration',
+            message: 'Admin session secret is not configured. Set ADMIN_SESSION_SECRET in Vercel and redeploy.'
+          },
+          { status: 500 }
+        );
+      }
+      const token = sessionSecret;
 
       const response = NextResponse.json({
         success: true,

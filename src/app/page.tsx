@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { 
   Sparkles, 
   Flame, 
@@ -8,15 +9,21 @@ import {
   Award,
   Globe2
 } from 'lucide-react';
+
+// Homepage self-canonical (the root layout deliberately sets no global
+// canonical, so each page declares its own).
+export const metadata: Metadata = {
+  alternates: { canonical: 'https://arthoverse.vercel.app' }
+};
 import { getPosts, getCategories } from '@/lib/db';
 import PostCard from '@/components/blog/PostCard';
 import AdSenseSlot from '@/components/monetization/AdSenseSlot';
 import ComparisonTable from '@/components/monetization/ComparisonTable';
 import { initialPosts } from '@/data/seedData';
 
-// Dynamic rendering to ensure fresh posts from API/Muse
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// ISR: revalidate at most hourly; /api/posts revalidates on demand
+// (revalidatePath) when a post is created or updated.
+export const revalidate = 3600;
 
 export default async function HomePage() {
   const { posts } = await getPosts({ limit: 16, status: 'published' });

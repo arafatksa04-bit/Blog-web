@@ -161,6 +161,7 @@ export default function Navbar() {
                 onClick={() => setSearchOpen(true)}
                 className="p-2 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition"
                 title={t('search')}
+                aria-label={t('search')}
               >
                 <Search className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
@@ -235,6 +236,7 @@ export default function Navbar() {
               <button
                 onClick={() => setSearchOpen(false)}
                 className="p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                aria-label="Close search"
               >
                 <X className="w-5 h-5" />
               </button>

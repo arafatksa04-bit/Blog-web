@@ -172,6 +172,16 @@ export default function Footer() {
                   {lang === 'bn' ? 'ব্যবসা ও সাইড হাসল' : 'Business & Side Hustles'}
                 </Link>
               </li>
+              <li>
+                <Link href="/category/education-skills" className="text-slate-400 hover:text-white transition">
+                  {lang === 'bn' ? 'শিক্ষা ও দক্ষতা' : 'Education & Skills'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/category/health-lifestyle" className="text-slate-400 hover:text-white transition">
+                  {lang === 'bn' ? 'স্বাস্থ্য ও জীবনযাপন' : 'Health & Lifestyle'}
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -4,18 +4,23 @@ import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { Analytics } from '@vercel/analytics/react';
 
-// Clearly marked placeholder for Google Analytics 4 Measurement ID
-// The site owner can replace this via the NEXT_PUBLIC_GA_MEASUREMENT_ID environment variable
-// or in the Supabase site_config settings table.
-export const GA_MEASUREMENT_ID =
-  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-XXXXXXXXXX';
+// The GA4 Measurement ID is real only when NEXT_PUBLIC_GA_MEASUREMENT_ID
+// is set to a genuine ID. The old default 'G-XXXXXXXXXX' made the site load
+// a ~447 KB gtag script on every page that recorded nothing.
+// Vercel Web Analytics (<Analytics /> below) is separate and always on.
+export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '';
+
+const gaId = GA_MEASUREMENT_ID;
+const hasRealGaId = !!gaId && gaId !== 'G-XXXXXXXXXX' && /^G-[A-Z0-9]{6,}$/.test(gaId);
 
 export default function AnalyticsTracker() {
   const pathname = usePathname();
-  const gaId = GA_MEASUREMENT_ID;
 
-  // Track page views on client-side route changes
+  // Track page views on client-side route changes (GA4 only, when configured)
   useEffect(() => {
+    if (!hasRealGaId) {
+      return;
+    }
     if (!pathname || pathname.startsWith('/admin')) {
       return;
     }
@@ -25,7 +30,7 @@ export default function AnalyticsTracker() {
         anonymize_ip: true,
       });
     }
-  }, [pathname, gaId]);
+  }, [pathname]);
 
   // Strict policy: Do NOT track or send analytics from /admin, /admin/login, or any admin subpage
   if (pathname && pathname.startsWith('/admin')) {
@@ -34,17 +39,19 @@ export default function AnalyticsTracker() {
 
   return (
     <>
-      {/* Google Analytics 4 (GA4) Async gtag.js */}
-      {'\n'}
-      <script
-        async
-        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-      />
-      {'\n'}
-      <script
-        id="google-analytics-init"
-        dangerouslySetInnerHTML={{
-          __html: `
+      {/* Google Analytics 4 (GA4) Async gtag.js — only when a real ID is set */}
+      {hasRealGaId && (
+        <>
+          {'\n'}
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+          />
+          {'\n'}
+          <script
+            id="google-analytics-init"
+            dangerouslySetInnerHTML={{
+              __html: `
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
@@ -54,9 +61,11 @@ export default function AnalyticsTracker() {
               send_page_view: true
             });
           `,
-        }}
-      />
-      {'\n'}
+            }}
+          />
+          {'\n'}
+        </>
+      )}
 
       {/* Vercel Web Analytics */}
       <Analytics

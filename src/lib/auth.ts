@@ -43,7 +43,13 @@ export function validateAdminAuth(req: NextRequest): boolean {
   const authHeader = req.headers.get('x-admin-key');
   const apiKeyHeader = req.headers.get('x-api-key') || req.headers.get('X-API-KEY');
 
-  const validToken = process.env.ADMIN_SESSION_SECRET || 'ptp_sec_jwt_auth_session_9281749812739';
+  // No hardcoded fallback: if ADMIN_SESSION_SECRET is not configured, no
+  // session token is valid (fail closed). The old fallback was a fixed
+  // string committed to the public repo, so anyone could forge a session.
+  const validToken = process.env.ADMIN_SESSION_SECRET;
+  if (!validToken) {
+    return false;
+  }
   const expectedKey = getExpectedApiKey();
 
   if (authCookie === validToken || authHeader === validToken) {

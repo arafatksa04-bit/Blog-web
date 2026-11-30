@@ -24,9 +24,15 @@ export const metadata: Metadata = {
     'Personal Finance Investing',
     'Remote Work Careers'
   ],
-  alternates: { canonical: siteUrl },
+  // NOTE: no global canonical here. A single homepage canonical on every
+  // page told Google that /blog, /about, /search and every other page were
+  // duplicates of the homepage. Each page sets its own self-canonical;
+  // pages without one get none (Google treats that as self-canonical).
   authors: [{ name: 'ArthoVerse Editorial Team' }],
   creator: 'ArthoVerse',
+  icons: {
+    icon: '/icon.svg'
+  },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined
   },
@@ -49,8 +55,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'ArthoVerse | Make Money, Learn Tech, Live Better',
-    description: 'Empowering creators and professionals to make money online, master AI & tech, and land jobs abroad.',
-    creator: '@arthoverse'
+    description: 'Empowering creators and professionals to make money online, master AI & tech, and land jobs abroad.'
   },
   robots: {
     index: true,
@@ -80,14 +85,12 @@ export default function RootLayout({
         url: siteUrl,
         logo: {
           '@type': 'ImageObject',
-          url: `${siteUrl}/icon.png`
+          url: `${siteUrl}/icon.svg`
         },
-        description: 'Independent digital publishing network dedicated to online income, AI technology, personal finance, and international career relocation.',
-        sameAs: [
-          'https://twitter.com/arthoverse',
-          'https://facebook.com/arthoverse',
-          'https://linkedin.com/company/arthoverse'
-        ]
+        description: 'Independent digital publishing network dedicated to online income, AI technology, personal finance, and international career relocation.'
+        // NOTE: sameAs social profiles were removed 30 Nov 2026 — the listed
+        // twitter/facebook/linkedin profiles are unverified (twitter.com/arthoverse
+        // 404s). Re-add only profiles that exist and belong to ArthoVerse.
       },
       {
         '@type': 'WebSite',

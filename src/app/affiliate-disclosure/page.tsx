@@ -5,7 +5,8 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Affiliate Marketing Disclosure & Editorial Independence',
-  description: 'Our full FTC affiliate disclosure policy explaining how ArthoVerse earns revenue through affiliate links without extra cost to readers.'
+  description: 'Our full FTC affiliate disclosure policy explaining how ArthoVerse earns revenue through affiliate links without extra cost to readers.',
+  alternates: { canonical: 'https://arthoverse.vercel.app/affiliate-disclosure' }
 };
 
 export default function AffiliateDisclosurePage() {
