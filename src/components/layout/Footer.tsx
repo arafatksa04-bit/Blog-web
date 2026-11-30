@@ -127,18 +127,18 @@ export default function Footer() {
             </Link>
             <p className="text-xs text-slate-400 leading-relaxed pr-4">
               {lang === 'bn'
-                ? 'অর্থভার্স হলো প্রযুক্তি, কৃত্রিম বুদ্ধিমত্তা (AI), আধুনিক হার্ডওয়্যার এবং গুগল অ্যাডসেন্স ও অ্যাফিলিয়েট মনিটাইজেশনের শীর্ষস্থানীয় প্রকাশনা প্ল্যাটফর্ম।'
-                : 'ArthoVerse delivers rigorous tech analysis, hands-on hardware benchmarks, Google AdSense blueprints, and automated AI content workflows.'}
+                ? 'অর্থভার্স হলো প্রযুক্তি, কৃত্রিম বুদ্ধিমত্তা (AI), হার্ডওয়্যার এবং গুগল অ্যাডসেন্স ও অ্যাফিলিয়েট মনিটাইজেশন বিষয়ক একটি প্রকাশনা প্ল্যাটফর্ম।'
+                : 'ArthoVerse publishes practical guides on technology, AI, money online, personal finance, and jobs abroad.'}
             </p>
             <div className="flex items-center space-x-3 pt-2">
               <div className="px-3 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-400 flex items-center gap-1.5">
                 <Bot className="w-3.5 h-3.5 text-blue-400" />
                 <span>Muse Agent Ready</span>
               </div>
-              <div className="px-3 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-400 flex items-center gap-1.5">
+              <Link href="/affiliate-disclosure" className="px-3 py-1 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-400 flex items-center gap-1.5 hover:text-white transition">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                <span>FTC Compliant</span>
-              </div>
+                <span>Affiliate Disclosure</span>
+              </Link>
             </div>
           </div>
 
@@ -247,8 +247,23 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/feed.xml" className="text-slate-400 hover:text-white transition font-mono">
+                  RSS feed
+                </Link>
+              </li>
+              <li>
                 <Link href="/llms.txt" className="text-slate-400 hover:text-white transition font-mono">
                   llms.txt (AI Feeds)
+                </Link>
+              </li>
+              <li>
+                <Link href="/llms-full.txt" className="text-slate-400 hover:text-white transition font-mono">
+                  llms-full.txt
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai.txt" className="text-slate-400 hover:text-white transition font-mono">
+                  ai.txt
                 </Link>
               </li>
             </ul>

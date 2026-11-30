@@ -3,13 +3,21 @@
 import React from 'react';
 import { Post } from '@/types';
 import type { Article, BreadcrumbList, WithContext } from 'schema-dts';
+import { extractFaqs, extractFaqsFromMarkdown } from '@/lib/markdown';
 
 interface JsonLdProps {
   post: Post;
   siteUrl?: string;
+  /**
+   * Rendered post HTML, when the page already converted the stored
+   * Markdown (src/app/blog/[slug]/page.tsx passes it). Falls back to
+   * converting post.content here, so the extractor always runs on
+   * rendered HTML — never on raw Markdown.
+   */
+  contentHtml?: string;
 }
 
-export default function JsonLd({ post, siteUrl }: JsonLdProps) {
+export default function JsonLd({ post, siteUrl, contentHtml }: JsonLdProps) {
   const baseSiteUrl = (siteUrl || process.env.NEXT_PUBLIC_SITE_URL || 'https://arthoverse.vercel.app').replace(/\/$/, '');
   const postUrl = `${baseSiteUrl}/blog/${post.slug}`;
   const authorUrl = `${baseSiteUrl}/about`;
@@ -119,30 +127,28 @@ export default function JsonLd({ post, siteUrl }: JsonLdProps) {
     ]
   } as unknown as WithContext<BreadcrumbList>;
 
-  // Automatic FAQ Extraction for 2026 AEO/GEO FAQPage Schema
-  // Matches FAQ questions in <h2> or <h3> followed by a <p> answer, and
-  // requires a "?" in the question so plain section headings are not
-  // misread as questions. (Previously: <h3> only, and only inside content
-  // containing the word "FAQ" — so only 1 of 2 FAQ posts got FAQPage.)
-  const faqEntities: any[] = [];
-  if (post.content) {
-    const faqRegex = /<h[23]>([^<]+)<\/h[23]>\s*<p>([^<]+)<\/p>/gi;
-    let match;
-    while ((match = faqRegex.exec(post.content)) !== null) {
-      const question = match[1].trim();
-      const answer = match[2].trim();
-      if (question.length > 5 && question.includes('?') && answer.length > 10) {
-        faqEntities.push({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: answer
-          }
-        });
-      }
+  // Automatic FAQ Extraction for 2026 AEO/GEO FAQPage Schema.
+  //
+  // Previously this regex-matched literal <h2>/<h3> + <p> tags in
+  // post.content — but stored content is Markdown, so it could NEVER
+  // match and FAQPage fired on 0/182 posts (audit F-13). The extractor
+  // now runs on the RENDERED HTML (same conversion as the page body),
+  // via extractFaqs() in src/lib/markdown.ts, which handles both stored
+  // formats: "## Frequently Asked Questions" + "**Q?** A" bold pairs
+  // (new posts) and "### Q?" headings + paragraph (flagship post).
+  // "The Short Answer" is a direct-answer intro, not a Q&A pair, so it
+  // is deliberately not treated as FAQ material.
+  const faqEntities: any[] = (contentHtml
+    ? extractFaqs(contentHtml)
+    : extractFaqsFromMarkdown(post.content)
+  ).map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: answer
     }
-  }
+  }));
 
   return (
     <>

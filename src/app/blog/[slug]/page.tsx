@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { getPostBySlug, getPosts } from '@/lib/db';
 import { cleanSeoTitle, optimizedImageUrl, truncateMeta } from '@/lib/seo';
+import { markdownToHtml } from '@/lib/markdown';
 import AdSenseSlot from '@/components/monetization/AdSenseSlot';
 import AffiliateDisclosure from '@/components/monetization/AffiliateDisclosure';
 import ProductCard from '@/components/monetization/ProductCard';
@@ -55,7 +56,10 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     keywords: post.tags,
     authors: [{ name: 'ArthoVerse' }],
     alternates: {
-      canonical: postUrl
+      canonical: postUrl,
+      // No Bengali URL exists (BN is a block inside the English post URL),
+      // so no fabricated `bn` hreflang — only the real URL + x-default.
+      languages: { en: postUrl, 'x-default': postUrl }
     },
     openGraph: {
       type: 'article',
@@ -142,6 +146,15 @@ export default async function SinglePostPage({ params }: PostPageProps) {
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://arthoverse.vercel.app').replace(/\/$/, '');
   const postUrl = `${siteUrl}/blog/${post.slug}`;
 
+  // Post bodies are stored as Markdown (live corpus) or legacy HTML (old
+  // seed posts). Convert once here to sanitised HTML: this is what renders
+  // (so "## " becomes real <h2> and the .article-prose CSS applies) and
+  // the same HTML is passed to JsonLd so the FAQPage extractor sees the
+  // rendered headings instead of raw Markdown (audit F-13/F-14).
+  const contentHtml = markdownToHtml(post.content);
+  const contentBnHtml =
+    post.content_bn && post.content_bn.length > 50 ? markdownToHtml(post.content_bn) : '';
+
   // Fetch related posts in same category
   const { posts: allPosts } = await getPosts({
     categorySlug: post.category?.slug,
@@ -159,7 +172,7 @@ export default async function SinglePostPage({ params }: PostPageProps) {
   return (
     <article className="min-h-screen pb-20">
       {/* Schema.org JSON-LD Structured Data */}
-      <JsonLd post={post} siteUrl={siteUrl} />
+      <JsonLd post={post} siteUrl={siteUrl} contentHtml={contentHtml} />
 
       {/* Top Breadcrumb Navigation */}
       <div className="bg-slate-100/60 dark:bg-slate-900/40 border-b border-slate-200 dark:border-slate-800 py-3">
@@ -289,10 +302,10 @@ export default async function SinglePostPage({ params }: PostPageProps) {
             <ShareButtons title={post.title} url={postUrl} />
 
             {/* Primary Content rendered with In-Article Ads (after p2 and in middle) */}
-            {renderArticleContentWithAds(post.content)}
+            {renderArticleContentWithAds(contentHtml)}
 
             {/* If Bengali translation exists and differs, render localized content tab / block */}
-            {post.content_bn && post.content_bn.length > 50 && (
+            {contentBnHtml && (
               <div className="my-10 p-6 rounded-2xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900/50">
                 <div className="flex items-center space-x-2 text-blue-600 dark:text-blue-400 font-bold mb-4">
                   <Sparkles className="w-4 h-4" />
@@ -300,7 +313,7 @@ export default async function SinglePostPage({ params }: PostPageProps) {
                 </div>
                 <div
                   className="article-prose"
-                  dangerouslySetInnerHTML={{ __html: post.content_bn }}
+                  dangerouslySetInnerHTML={{ __html: contentBnHtml }}
                 />
               </div>
             )}

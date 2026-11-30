@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 import { ShieldCheck, FileText, ChevronRight, Lock, Scale } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | ArthoVerse',
+  title: 'Terms of Service',
   description: 'Terms and conditions for accessing and utilizing ArthoVerse guides, reviews, and API services.',
   alternates: { canonical: 'https://arthoverse.vercel.app/terms' }
 };

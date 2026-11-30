@@ -6,7 +6,23 @@ import { getPosts, getCategories } from '@/lib/db';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 const base = () => (process.env.NEXT_PUBLIC_SITE_URL || 'https://arthoverse.vercel.app').replace(/\/$/, '');
-const plain = (s = '') => s.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+// Heading structure is PRESERVED here, not flattened. Stored content is
+// Markdown, and RAG systems chunk on headings — the old plain() collapsed
+// everything (including `## The Short Answer`) into run-on prose, which
+// destroyed the chunk boundaries this file exists for. Heading lines are
+// kept verbatim as Markdown; other lines are only stripped of HTML tags
+// and excess whitespace. Blank lines between sections are kept.
+const plain = (s = '') =>
+  s
+    .split('\n')
+    .map((line) => {
+      const t = line.trim();
+      if (/^#{1,6}\s/.test(t)) return t;
+      return line.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+    })
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 const MAX_CHARS = 12000;
 
 export async function GET() {

@@ -129,19 +129,23 @@ export default function PostEditor({
     }
   };
 
-  // Affiliate link helpers
+  // Affiliate link helpers — new items start EMPTY. Previously every new
+  // item was prefilled with rating 4.8, price $99.00, pros/cons and a
+  // "Recommended" badge; saving without changing them emitted a fabricated
+  // 4.8 reviewRating + $99 Offer in the Review JSON-LD. Nothing is
+  // claimed here until the editor enters real product data.
   const addAffiliateItem = () => {
     setAffiliateLinks([
       ...affiliateLinks,
       {
         id: `aff-${Date.now()}`,
-        product_name: 'Product Name',
-        affiliate_url: 'https://',
-        price: '$99.00',
-        rating: 4.8,
-        badge: 'Recommended',
-        pros: ['High performance', 'Excellent value'],
-        cons: ['Premium price']
+        product_name: '',
+        affiliate_url: '',
+        price: '',
+        rating: undefined,
+        badge: '',
+        pros: [],
+        cons: []
       }
     ]);
   };
@@ -898,8 +902,8 @@ export default function PostEditor({
                           step="0.1"
                           max="5"
                           min="1"
-                          value={item.rating || 4.8}
-                          onChange={(e) => updateAffiliateItem(idx, 'rating', parseFloat(e.target.value))}
+                          value={item.rating ?? ''}
+                          onChange={(e) => updateAffiliateItem(idx, 'rating', e.target.value === '' ? undefined : parseFloat(e.target.value))}
                           className="w-20 px-2 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-xs text-white"
                         />
                         <input

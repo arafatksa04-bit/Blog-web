@@ -11,11 +11,16 @@ interface CategoryPageProps {
   params: {
     slug: string;
   };
+  searchParams?: {
+    page?: string;
+  };
 }
 
 export const revalidate = 3600;
 
-export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
+const PAGE_SIZE = 50;
+
+export async function generateMetadata({ params, searchParams }: CategoryPageProps): Promise<Metadata> {
   const category = await getCategoryBySlug(params.slug);
   if (!category) {
     return { title: 'Category Not Found' };
@@ -25,12 +30,18 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   // No "| ArthoVerse" suffix here — the layout title template appends it once.
   const title = `${category.name} - Guides & Reviews`;
   const description = category.description || `Read the latest articles on ${category.name} at ArthoVerse.`;
-  const url = `${siteUrl}/category/${category.slug}`;
+  const baseUrl = `${siteUrl}/category/${category.slug}`;
+  const page = Math.max(1, parseInt(searchParams?.page || '1', 10) || 1);
+  const url = page > 1 ? `${baseUrl}?page=${page}` : baseUrl;
   const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(category.name)}&category=${encodeURIComponent(category.name)}`;
   return {
     title,
     description,
-    alternates: { canonical: url },
+    // hreflang: this category page exists only in English (its Bengali
+    // name is shown on the same page, not at a separate URL), so the only
+    // honest alternates are en + x-default, both self-referential. No 'bn'
+    // alternate: no Bengali URL exists to point at.
+    alternates: { canonical: url, languages: { en: url, 'x-default': url } },
     openGraph: {
       type: 'website',
       url,
@@ -43,17 +54,28 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   };
 }
 
-export default async function CategoryPage({ params }: CategoryPageProps) {
+export default async function CategoryPage({ params, searchParams }: CategoryPageProps) {
   const category = await getCategoryBySlug(params.slug);
   if (!category) {
     notFound();
   }
 
-  const { posts } = await getPosts({
+  // Real pagination (?page=), same pattern as /blog: the old limit: 50
+  // with no offset hid every post past the first 50 — Business & Side
+  // Hustles has 63 posts, so 13 were unreachable from their own listing
+  // and the badge showed "50 Articles" for a 63-post category.
+  const page = Math.max(1, parseInt(searchParams?.page || '1', 10) || 1);
+  const offset = (page - 1) * PAGE_SIZE;
+
+  const { posts, total } = await getPosts({
     categorySlug: category.slug,
-    limit: 50,
+    limit: PAGE_SIZE,
+    offset,
     status: 'published'
   });
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const buildPageUrl = (p: number) =>
+    p > 1 ? `/category/${category.slug}?page=${p}` : `/category/${category.slug}`;
 
   const allCategories = await getCategories();
 
@@ -96,7 +118,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
           <div className="mt-6 flex items-center space-x-4 text-xs text-slate-400">
             <span className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold">
-              {posts.length} {posts.length === 1 ? 'Article' : 'Articles'}
+              {total} {total === 1 ? 'Article' : 'Articles'}
             </span>
           </div>
         </div>
@@ -135,6 +157,39 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                   No published articles in this category yet. Check back soon!
                 </p>
               </div>
+            )}
+
+            {/* Pagination — same pattern as /blog */}
+            {totalPages > 1 && (
+              <nav className="mt-10 flex items-center justify-center gap-2" aria-label="Category pagination">
+                {page > 1 ? (
+                  <Link
+                    href={buildPageUrl(page - 1)}
+                    className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200"
+                  >
+                    ← Previous
+                  </Link>
+                ) : (
+                  <span className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-900 text-slate-400 cursor-not-allowed">
+                    ← Previous
+                  </span>
+                )}
+                <span className="px-3 py-2 text-xs text-slate-500">
+                  Page {page} of {totalPages} ({total} articles)
+                </span>
+                {page < totalPages ? (
+                  <Link
+                    href={buildPageUrl(page + 1)}
+                    className="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700"
+                  >
+                    Next →
+                  </Link>
+                ) : (
+                  <span className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-900 text-slate-400 cursor-not-allowed">
+                    Next →
+                  </span>
+                )}
+              </nav>
             )}
           </div>
 

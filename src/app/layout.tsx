@@ -58,6 +58,15 @@ export const metadata: Metadata = {
   // page told Google that /blog, /about, /search and every other page were
   // duplicates of the homepage. Each page sets its own self-canonical;
   // pages without one get none (Google treats that as self-canonical).
+  // NOTE: no site-wide hreflang here either. hreflang must point at the
+  // URL of the page it is on, so a root-level en/x-default pair (the
+  // homepage URL) would be wrong on /blog, /about, /admin, etc. hreflang
+  // is set per-URL instead: in the sitemap (xhtml:link, en + x-default,
+  // self-referential) and in each page's own generateMetadata that
+  // defines alternates (e.g. category pages). No 'bn' alternate is
+  // emitted anywhere: there is no separate Bengali URL — the Bengali
+  // version is a block inside the same English URL — so a bn hreflang
+  // target does not exist to point at. Do not invent one.
   authors: [{ name: 'ArthoVerse Editorial Team' }],
   creator: 'ArthoVerse',
   icons: {
@@ -69,6 +78,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
+    alternateLocale: 'bn_BD',
     url: siteUrl,
     siteName: 'ArthoVerse',
     title: 'ArthoVerse | Make Money, Learn Tech, Live Better',
@@ -85,7 +95,10 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'ArthoVerse | Make Money, Learn Tech, Live Better',
-    description: 'Empowering creators and professionals to make money online, master AI & tech, and land jobs abroad.'
+    description: 'Empowering creators and professionals to make money online, master AI & tech, and land jobs abroad.',
+    images: [
+      `${siteUrl}/api/og?title=${encodeURIComponent('Make Money, Learn Tech, Live Better')}&category=ArthoVerse`
+    ]
   },
   robots: {
     index: true,
@@ -147,6 +160,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgWebsiteSchema) }}
         />
+        {/* RSS autodiscovery + llms.txt discovery for AI agents. */}
+        <link rel="alternate" type="application/rss+xml" title="ArthoVerse RSS Feed" href={`${siteUrl}/feed.xml`} />
+        <link rel="describedby" href={`${siteUrl}/llms.txt`} />
         {/* Google AdSense Script */}
         {process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
           <script

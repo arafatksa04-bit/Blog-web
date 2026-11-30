@@ -17,7 +17,12 @@ import {
 // Homepage self-canonical (the root layout deliberately sets no global
 // canonical, so each page declares its own).
 export const metadata: Metadata = {
-  alternates: { canonical: 'https://arthoverse.vercel.app' }
+  alternates: {
+    canonical: 'https://arthoverse.vercel.app',
+    // No Bengali URL exists (BN is a block inside the English page), so no
+    // fabricated `bn` hreflang — only the real English URL + x-default.
+    languages: { en: 'https://arthoverse.vercel.app', 'x-default': 'https://arthoverse.vercel.app' }
+  }
 };
 import { getPosts, getCategories } from '@/lib/db';
 import { categoryDotClass } from '@/lib/categoryTokens';
