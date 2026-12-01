@@ -76,7 +76,10 @@ export default function JsonLd({ post, siteUrl, contentHtml }: JsonLdProps) {
       name: topProduct.product_name,
       image: topProduct.image_url || post.featured_image
     };
-    const priceNum = topProduct.price ? topProduct.price.replace(/[^0-9.]/g, '') : '';
+    const priceNum =
+      topProduct.price != null && topProduct.price !== ''
+        ? String(topProduct.price).replace(/[^0-9.]/g, '')
+        : '';
     if (priceNum && topProduct.affiliate_url) {
       itemReviewed.offers = {
         '@type': 'Offer',

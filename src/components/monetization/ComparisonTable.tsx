@@ -46,7 +46,17 @@ export default function ComparisonTable({ products, title }: ComparisonTableProp
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
-            {products.map((item, idx) => (
+            {products.map((item, idx) => {
+              // Same schemaless-jsonb hazard as ProductCard: a string
+              // rating ("4.8") makes .toFixed() throw during SSR and 500
+              // the post page, so normalise to a number first.
+              const itemRatingNum =
+                typeof item.rating === 'number'
+                  ? item.rating
+                  : parseFloat(String(item.rating ?? ''));
+              const hasItemRating =
+                Number.isFinite(itemRatingNum) && itemRatingNum > 0 && itemRatingNum <= 5;
+              return (
               <tr key={item.id || idx} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
                 <td className="py-4 px-4 font-semibold text-slate-900 dark:text-white">
                   <div className="flex items-center space-x-3">
@@ -70,10 +80,10 @@ export default function ComparisonTable({ products, title }: ComparisonTableProp
                   </div>
                 </td>
                 <td className="py-4 px-4 whitespace-nowrap">
-                  {item.rating ? (
+                  {hasItemRating ? (
                     <div className="flex items-center space-x-1 font-bold text-amber-500">
                       <Star className="w-3.5 h-3.5 fill-amber-400" />
-                      <span>{item.rating.toFixed(1)}</span>
+                      <span>{itemRatingNum.toFixed(1)}</span>
                     </div>
                   ) : (
                     '—'
@@ -104,7 +114,8 @@ export default function ComparisonTable({ products, title }: ComparisonTableProp
                   </a>
                 </td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </div>

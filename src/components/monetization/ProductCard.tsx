@@ -13,6 +13,17 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const { lang, t } = useLanguage();
 
+  // Affiliate data comes from a schemaless Supabase jsonb column: a
+  // publish payload may store rating as a string ("4.5") instead of a
+  // number. Calling .toFixed() on a string throws during SSR and takes
+  // the whole post page down with a 500 (reproduced 30 Nov 2026), so
+  // normalise here and render no rating badge when it is not a number.
+  const ratingNum =
+    typeof product.rating === 'number'
+      ? product.rating
+      : parseFloat(String(product.rating ?? ''));
+  const hasRating = Number.isFinite(ratingNum) && ratingNum > 0 && ratingNum <= 5;
+
   return (
     <div className="my-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md hover:shadow-lg transition overflow-hidden">
       {/* Badge Header if exists */}
@@ -58,10 +69,10 @@ export default function ProductCard({ product }: ProductCardProps) {
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
                   {product.product_name}
                 </h3>
-                {product.rating && (
+                {hasRating && (
                   <div className="flex items-center space-x-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2.5 py-1 rounded-lg text-xs font-bold shrink-0">
                     <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                    <span>{product.rating.toFixed(1)} / 5</span>
+                    <span>{ratingNum.toFixed(1)} / 5</span>
                   </div>
                 )}
               </div>
