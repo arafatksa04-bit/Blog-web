@@ -21,17 +21,25 @@
  * - Legacy seed posts (the 6 in the local fallback DB) already store
  *   HTML. `marked` passes HTML blocks through unchanged, so one code
  *   path handles both formats; no per-post format flag is needed.
- * - Output is sanitised with isomorphic-dompurify (installed 30 Nov 2026
- *   for this fix) before it ever reaches `dangerouslySetInnerHTML`.
- *   Previously the raw stored content was injected with no sanitiser at
- *   all, so this also closes that XSS vector.
+ * - Output is sanitised with `sanitize-html` (pure JS, no jsdom) before it
+ *   ever reaches `dangerouslySetInnerHTML`. Previously the raw stored
+ *   content was injected with no sanitiser at all, so this also closes
+ *   that XSS vector.
+ *   NOTE (1 Dec 2026): the sanitiser was `isomorphic-dompurify` (jsdom)
+ *   until it broke every post page live with
+ *   `ERR_REQUIRE_ESM: require() of ES Module @exodus/bytes/encoding-lite.js`
+ *   — jsdom's `html-encoding-sniffer@7` depends on the ESM-only
+ *   `@exodus/bytes`, which Vercel's Node runtime cannot `require()`.
+ *   Local Node 24 supports require(esm), which is why it rendered fine
+ *   locally and 500'd live. `sanitize-html` has no jsdom/native deps, so
+ *   this cannot recur. Do NOT reintroduce a jsdom-based sanitiser.
  * - Content `# ` (H1) headings are downgraded to H2: the page H1 is the
  *   post title alone, and a second H1 inside the body would break the
  *   document outline.
  */
 
 import { marked } from 'marked';
-import DOMPurify from 'isomorphic-dompurify';
+import sanitizeHtml from 'sanitize-html';
 
 // Tags whose text content must never be linkified (code stays literal,
 // and links must never nest inside an existing <a>).
@@ -121,6 +129,34 @@ export function downgradeH1(html: string): string {
 }
 
 /**
+ * Tags/attributes kept by the sanitizer (matches what marked emits, plus
+ * the target/rel the linkifier adds to external links). `javascript:` and
+ * other dangerous schemes are rejected (allowedSchemes is http/https/mailto
+ * only), and <script>/<style> content is dropped entirely.
+ */
+const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
+  allowedTags: [
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+    'p', 'a', 'strong', 'em', 'b', 'i', 's', 'del', 'u', 'small', 'abbr',
+    'ul', 'ol', 'li', 'blockquote', 'code', 'pre', 'hr', 'br',
+    'img', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td',
+    'div', 'span', 'input', 'sup', 'sub', 'kbd', 'mark'
+  ],
+  allowedAttributes: {
+    a: ['href', 'title', 'target', 'rel'],
+    img: ['src', 'alt', 'title', 'width', 'height', 'loading'],
+    code: ['class'],
+    pre: ['class'],
+    span: ['class'],
+    td: ['colspan', 'rowspan', 'align'],
+    th: ['colspan', 'rowspan', 'align'],
+    input: ['type', 'checked', 'disabled']
+  },
+  allowedSchemes: ['http', 'https', 'mailto'],
+  allowProtocolRelative: false
+};
+
+/**
  * Convert stored post content (Markdown, or legacy HTML) to sanitised
  * HTML ready for dangerouslySetInnerHTML.
  */
@@ -131,10 +167,7 @@ export function markdownToHtml(content: string | null | undefined): string {
   if (!rawHtml) return '';
   const withHeadings = downgradeH1(rawHtml);
   const linked = linkifyHtml(withHeadings);
-  return DOMPurify.sanitize(linked, {
-    ADD_ATTR: ['target', 'rel'],
-    USE_PROFILES: { html: true },
-  });
+  return sanitizeHtml(linked, SANITIZE_OPTIONS);
 }
 
 export interface FaqPair {
