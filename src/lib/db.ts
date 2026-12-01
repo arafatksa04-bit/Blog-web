@@ -30,65 +30,83 @@ interface DatabaseSchema {
 // Local Fallback JSON Database Helpers
 // ----------------------------------------------------
 function ensureDbFile(): DatabaseSchema {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-
-  if (!fs.existsSync(DB_FILE)) {
-    const initialData: DatabaseSchema = {
-      posts: initialPosts,
-      categories: initialCategories,
-      comments: [
-        {
-          id: 'comm-1',
-          post_id: 'post-ai-laptops-2026',
-          author_name: 'David Miller',
-          author_email: 'david@example.com',
-          content: 'The M4 Max benchmarks with local Llama 3 70B quantization are truly revolutionary. Saved me thousands on cloud GPU costs!',
-          status: 'approved',
-          created_at: new Date(Date.now() - 1000 * 60 * 60 * 20).toISOString()
-        },
-        {
-          id: 'comm-2',
-          post_id: 'post-adsense-bengali-guide',
-          author_name: 'রাশেদ করিম',
-          author_email: 'rashed@example.com',
-          content: 'অসাধারণ বিস্তারিত গাইডলাইন! বিশেষ করে হাই সিপিসি নিশের তালিকাটি নতুন ব্লগারদের জন্য অনেক উপকারে আসবে।',
-          status: 'approved',
-          created_at: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString()
-        }
-      ],
-      subscribers: [
-        {
-          id: 'sub-1',
-          email: 'sample.reader@gmail.com',
-          status: 'active',
-          source: 'homepage_hero',
-          created_at: new Date().toISOString()
-        }
-      ],
-      settings: initialSettings,
-      media: []
-    };
-    fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf-8');
-    return initialData;
-  }
-
+  // Vercel's serverless filesystem is READ-ONLY: mkdir/write throw there.
+  // The local JSON DB is only a dev fallback; on a read-only filesystem we
+  // must return an empty in-memory DB instead of crashing the request
+  // (a throw here 500s every page that touches db.ts, including a
+  // not-found slug that should simply 404). (Fix 1 Dec 2026: /blog 500.)
+  const emptyDb = (): DatabaseSchema => ({
+    posts: [],
+    categories: [],
+    comments: [],
+    subscribers: [],
+    settings: initialSettings,
+    media: []
+  });
   try {
-    const raw = fs.readFileSync(DB_FILE, 'utf-8');
-    return JSON.parse(raw);
-  } catch (err) {
-    console.error('Error reading JSON DB, reinitializing:', err);
-    const initialData: DatabaseSchema = {
-      posts: initialPosts,
-      categories: initialCategories,
-      comments: [],
-      subscribers: [],
-      settings: initialSettings,
-      media: []
-    };
-    fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf-8');
-    return initialData;
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+
+    if (!fs.existsSync(DB_FILE)) {
+      const initialData: DatabaseSchema = {
+        posts: initialPosts,
+        categories: initialCategories,
+        comments: [
+          {
+            id: 'comm-1',
+            post_id: 'post-ai-laptops-2026',
+            author_name: 'David Miller',
+            author_email: 'david@example.com',
+            content: 'The M4 Max benchmarks with local Llama 3 70B quantization are truly revolutionary. Saved me thousands on cloud GPU costs!',
+            status: 'approved',
+            created_at: new Date(Date.now() - 1000 * 60 * 60 * 20).toISOString()
+          },
+          {
+            id: 'comm-2',
+            post_id: 'post-adsense-bengali-guide',
+            author_name: 'রাশেদ করিম',
+            author_email: 'rashed@example.com',
+            content: 'অসাধারণ বিস্তারিত গাইডলাইন! বিশেষ করে হাই সিপিসি নিশের তালিকাটি নতুন ব্লগারদের জন্য অনেক উপকারে আসবে।',
+            status: 'approved',
+            created_at: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString()
+          }
+        ],
+        subscribers: [
+          {
+            id: 'sub-1',
+            email: 'sample.reader@gmail.com',
+            status: 'active',
+            source: 'homepage_hero',
+            created_at: new Date().toISOString()
+          }
+        ],
+        settings: initialSettings,
+        media: []
+      };
+      fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf-8');
+      return initialData;
+    }
+
+    try {
+      const raw = fs.readFileSync(DB_FILE, 'utf-8');
+      return JSON.parse(raw);
+    } catch (err) {
+      console.error('Error reading JSON DB, reinitializing:', err);
+      const initialData: DatabaseSchema = {
+        posts: initialPosts,
+        categories: initialCategories,
+        comments: [],
+        subscribers: [],
+        settings: initialSettings,
+        media: []
+      };
+      fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf-8');
+      return initialData;
+    }
+  } catch (e) {
+    console.warn('Local JSON DB unavailable (read-only filesystem?), using empty in-memory fallback:', e);
+    return emptyDb();
   }
 }
 
@@ -392,13 +410,24 @@ export async function getPostBySlug(slug: string, incrementView: boolean = true)
 
       if (!error && data) {
         if (incrementView) {
-          await supabaseAdmin
-            .from('posts')
-            .update({ view_count: (data.view_count || 0) + 1 })
-            .eq('id', data.id);
+          // A failed view-count bump must never break the page: it is
+          // best-effort only. (Fix 1 Dec 2026: /blog 500.)
+          try {
+            await supabaseAdmin
+              .from('posts')
+              .update({ view_count: (data.view_count || 0) + 1 })
+              .eq('id', data.id);
+          } catch (incErr) {
+            console.warn('View-count increment failed (non-fatal):', incErr);
+          }
         }
         return data as Post;
       }
+      // Supabase answered cleanly but found no such post: it does not
+      // exist. Return null (404) instead of falling through to the local
+      // JSON DB, whose file access throws on Vercel's read-only
+      // filesystem and 500s the page. (Fix 1 Dec 2026: /blog 500.)
+      if (!error) return null;
     } catch (e) {
       console.warn('Supabase getPostBySlug failed, using local DB:', e);
     }
@@ -434,9 +463,14 @@ export async function getPostById(id: string): Promise<Post | null> {
           .eq('slug', id)
           .maybeSingle();
         data = bySlug.data;
+        error = bySlug.error;
       }
 
       if (data) return data as Post;
+      // Supabase answered cleanly but found nothing: return null (404)
+      // instead of falling through to the local JSON DB (throws on
+      // Vercel's read-only filesystem). (Fix 1 Dec 2026: /blog 500.)
+      if (!error) return null;
     } catch (e) {
       // fallback
     }
