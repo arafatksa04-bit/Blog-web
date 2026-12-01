@@ -7,6 +7,11 @@ import { getPosts } from '@/lib/db';
 // across all published posts, the single most-viewed post, and the top 5.
 // Counts restart honestly from the 1 Dec 2026 reset of the builder's
 // inflated seed-post counts — see the traffic-report notes.
+// NOTE: must stay dynamic — without this, Next.js statically caches the
+// first response and the totals never update (verified 1 Dec 2026: the
+// route served stale 466/143 after the flagship had already reached 144).
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     const { posts, total } = await getPosts({
