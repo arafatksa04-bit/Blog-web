@@ -178,12 +178,18 @@ export interface FaqPair {
 /**
  * Extract FAQ Q&A pairs from RENDERED post HTML (not from raw Markdown).
  *
- * Handles the two formats actually stored in the corpus:
+ * Handles the formats actually stored in the corpus:
  *  1. New posts (68/182): a `## Frequently Asked Questions` H2 followed
  *     by paragraphs of the form `**Question?** Answer...`, which render
  *     as `<p><strong>Question?</strong> Answer...</p>`.
  *  2. Flagship post: `## Frequently Asked Questions (FAQ)` H2 followed
  *     by `### Question?` H3 headings with a following `<p>Answer</p>`.
+ *  3. Legacy news posts (9): a bare `<h2>FAQ</h2>` heading followed by
+ *     `<p><strong>Question?</strong> Answer...</p>` paragraphs — same
+ *     bold-question shape as (1), but the old heading regex only matched
+ *     "Frequently Asked Questions", so all 9 served 0 FAQPage (verified
+ *     live 8 Dec 2026 on the hartal post). The heading regex below accepts
+ *     "Frequently Asked Questions" (any suffix) or a bare "FAQ"/"FAQs".
  *
  * Bold-question pairs are only taken from inside the FAQ section, so a
  * bold lead-in elsewhere in the article is never misread as a question.
@@ -206,9 +212,10 @@ export function extractFaqs(html: string): FaqPair[] {
     }
   };
 
-  // 1. Locate the FAQ section: heading containing "Frequently Asked Questions".
+  // 1. Locate the FAQ section: a heading reading "Frequently Asked
+  // Questions" (any suffix, e.g. "(FAQ)") or a bare "FAQ"/"FAQs" heading.
   const faqHeading =
-    /<h[23][^>]*>\s*Frequently Asked Questions[^<]*<\/h[23]>/i.exec(html);
+    /<h[23][^>]*>\s*(?:Frequently Asked Questions|FAQs?)\b[^<]*<\/h[23]>/i.exec(html);
   if (faqHeading && faqHeading.index !== undefined) {
     const sectionStart = faqHeading.index + faqHeading[0].length;
     // Section ends at the next H2 (an H3 inside the section is a question).

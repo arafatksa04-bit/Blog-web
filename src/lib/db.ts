@@ -134,6 +134,7 @@ export async function getPosts(options: {
   offset?: number;
   featuredOnly?: boolean;
   trendingOnly?: boolean;
+  orderBy?: 'published_at' | 'view_count';
 } = {}): Promise<{ posts: Post[]; total: number }> {
   const {
     status = 'published',
@@ -144,7 +145,8 @@ export async function getPosts(options: {
     limit = 50,
     offset = 0,
     featuredOnly,
-    trendingOnly
+    trendingOnly,
+    orderBy = 'published_at'
   } = options;
 
   // 1. If Supabase is configured, fetch from Supabase
@@ -186,9 +188,13 @@ export async function getPosts(options: {
         query = query.eq('category_id', categoryId);
       }
 
-      query = query
-        .order('published_at', { ascending: false })
-        .range(offset, offset + limit - 1);
+      if (orderBy === 'view_count') {
+        query = query.order('view_count', { ascending: false })
+                     .order('published_at', { ascending: false });
+      } else {
+        query = query.order('published_at', { ascending: false });
+      }
+      query = query.range(offset, offset + limit - 1);
 
       const { data, count, error } = await query;
       if (!error && data) {
@@ -245,13 +251,49 @@ export async function getPosts(options: {
     );
   }
 
-  // Sort by published_at DESC
-  list.sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime());
+  // Sort: by views (then recency) when requested, else by published_at DESC.
+  if (orderBy === 'view_count') {
+    list.sort((a, b) =>
+      (b.view_count || 0) - (a.view_count || 0) ||
+      new Date(b.published_at).getTime() - new Date(a.published_at).getTime());
+  } else {
+    list.sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime());
+  }
 
   const total = list.length;
   const paginated = list.slice(offset, offset + limit);
 
   return { posts: paginated, total };
+}
+
+/** Most-read published posts, ordered by real stored view_count. Returns [] until posts have views. */
+export async function getTopPosts(limit = 5): Promise<Post[]> {
+  const { posts } = await getPosts({ limit, status: 'published', orderBy: 'view_count' });
+  // Only posts with at least one real view qualify as "most read".
+  return posts.filter((p) => (p.view_count || 0) > 0);
+}
+
+/** Exact all-time total of stored post views (all posts, not a page slice). */
+export async function getTotalViews(): Promise<number> {
+  if (isSupabaseConfigured && supabaseAdmin) {
+    try {
+      const { data, error } = await supabaseAdmin.rpc('total_post_views');
+      if (!error && data != null) return Number(data);
+    } catch { /* fall through to the sum below */ }
+    // Fallback: sum in code over published posts (paginated read, 1000/page).
+    let total = 0; let offset = 0;
+    for (;;) {
+      const { data } = await supabaseAdmin.from('posts')
+        .select('view_count').eq('status', 'published').range(offset, offset + 999);
+      if (!data || data.length === 0) break;
+      total += data.reduce((s, r: any) => s + (r.view_count || 0), 0);
+      if (data.length < 1000) break;
+      offset += 1000;
+    }
+    return total;
+  }
+  const db = ensureDbFile();
+  return db.posts.reduce((s, p) => s + (p.view_count || 0), 0);
 }
 
 // ----------------------------------------------------
@@ -387,7 +429,11 @@ export function categoryIdForSlug(raw?: string | null): string | null {
   return CATEGORY_MAP[trimmed.toLowerCase()] ?? null;
 }
 
-export async function getPostBySlug(slug: string, incrementView: boolean = true): Promise<Post | null> {
+export async function getPostBySlug(slug: string, _incrementView: boolean = false): Promise<Post | null> {
+  // NOTE: view counting moved to POST /api/posts/[id]/view (deduped,
+  // client-triggered). This function never increments — crawlers and ISR
+  // revalidations must not inflate counts. The parameter is kept for
+  // call-site compatibility but is ignored.
   const decodedSlug = decodeURIComponent(slug);
 
   if (isSupabaseConfigured && supabaseAdmin) {
@@ -409,18 +455,6 @@ export async function getPostBySlug(slug: string, incrementView: boolean = true)
       }
 
       if (!error && data) {
-        if (incrementView) {
-          // A failed view-count bump must never break the page: it is
-          // best-effort only. (Fix 1 Dec 2026: /blog 500.)
-          try {
-            await supabaseAdmin
-              .from('posts')
-              .update({ view_count: (data.view_count || 0) + 1 })
-              .eq('id', data.id);
-          } catch (incErr) {
-            console.warn('View-count increment failed (non-fatal):', incErr);
-          }
-        }
         return data as Post;
       }
       // Supabase answered cleanly but found no such post: it does not
@@ -438,11 +472,6 @@ export async function getPostBySlug(slug: string, incrementView: boolean = true)
   if (index === -1) return null;
 
   const post = db.posts[index];
-  if (incrementView) {
-    post.view_count = (post.view_count || 0) + 1;
-    writeDbFile(db);
-  }
-
   const cat = db.categories.find(c => c.id === post.category_id);
   return { ...post, category: cat };
 }

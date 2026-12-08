@@ -5,11 +5,11 @@ import { Metadata } from 'next';
 import { 
   Calendar, 
   Clock, 
-  Eye, 
   ChevronRight, 
   Sparkles
 } from 'lucide-react';
 import { getPostBySlug, getPosts } from '@/lib/db';
+import ViewTracker from '@/components/blog/ViewTracker';
 import { cleanSeoTitle, optimizedImageUrl, truncateMeta } from '@/lib/seo';
 import { markdownToHtml } from '@/lib/markdown';
 import AdSenseSlot from '@/components/monetization/AdSenseSlot';
@@ -137,7 +137,7 @@ function renderArticleContentWithAds(html: string) {
 }
 
 export default async function SinglePostPage({ params }: PostPageProps) {
-  const post = await getPostBySlug(params.slug, true);
+  const post = await getPostBySlug(params.slug);
 
   if (!post) {
     notFound();
@@ -258,12 +258,7 @@ export default async function SinglePostPage({ params }: PostPageProps) {
               <Clock className="w-3.5 h-3.5" />
               <span>{post.reading_time}</span>
             </span>
-            {post.view_count ? (
-              <span className="flex items-center gap-1.5">
-                <Eye className="w-3.5 h-3.5" />
-                <span>{post.view_count} {post.view_count === 1 ? 'view' : 'views'}</span>
-              </span>
-            ) : null}
+            <ViewTracker slug={post.slug} initialCount={post.view_count ?? null} />
           </div>
         </div>
 

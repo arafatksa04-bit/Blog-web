@@ -6,7 +6,10 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Privacy Policy & Cookie Disclosures',
   description: 'Official privacy policy for ArthoVerse covering Google Analytics 4, Vercel Web Analytics, Google AdSense cookies, and visitor privacy protections.',
-  alternates: { canonical: 'https://arthoverse.vercel.app/privacy-policy' }
+  alternates: {
+    canonical: 'https://arthoverse.vercel.app/privacy-policy',
+    languages: { en: 'https://arthoverse.vercel.app/privacy-policy', 'x-default': 'https://arthoverse.vercel.app/privacy-policy' }
+  }
 };
 
 export default function PrivacyPolicyPage() {
@@ -45,6 +48,9 @@ export default function PrivacyPolicyPage() {
             </li>
             <li>
               <strong>Administrative Page Exclusion:</strong> Analytics tracking scripts are strictly disabled across all administrative routes (<code>/admin</code>, <code>/admin/login</code>, and internal dashboards) to preserve sensitive operational privacy.
+            </li>
+            <li>
+              <strong>First-party post view counts:</strong> Post view counts are stored as an anonymous per-post total; a salted hash of your IP address and browser is kept for up to 24 hours only to avoid counting the same reader twice, and is never used to identify you.
             </li>
           </ul>
 

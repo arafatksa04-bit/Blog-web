@@ -11,7 +11,8 @@ import {
   Banknote,
   Plane,
   Bot,
-  Smartphone
+  Smartphone,
+  Eye
 } from 'lucide-react';
 
 // Homepage self-canonical (the root layout deliberately sets no global
@@ -24,9 +25,10 @@ export const metadata: Metadata = {
     languages: { en: 'https://arthoverse.vercel.app', 'x-default': 'https://arthoverse.vercel.app' }
   }
 };
-import { getPosts, getCategories } from '@/lib/db';
+import { getPosts, getCategories, getTopPosts } from '@/lib/db';
 import { categoryDotClass } from '@/lib/categoryTokens';
 import PostCard from '@/components/blog/PostCard';
+import ViewCountsBatch from '@/components/blog/ViewCountsBatch';
 import HeroField from '@/components/design/HeroField';
 import AdSenseSlot from '@/components/monetization/AdSenseSlot';
 import ComparisonTable from '@/components/monetization/ComparisonTable';
@@ -45,12 +47,14 @@ export default async function HomePage() {
   const regularPosts = posts.filter((p) => p.id !== featuredPost?.id);
   const trendingPosts = posts.filter((p) => p.is_trending);
   const bengaliPosts = posts.filter((p) => p.language === 'bn' || p.language === 'both');
+  const mostRead = await getTopPosts(5);
 
   // Featured affiliate products from seed data
   const sampleComparisonProducts = initialPosts[0]?.affiliate_links || [];
 
   return (
     <div className="min-h-screen">
+      <ViewCountsBatch />
       {/* 1. Top Header Leaderboard AdSense Slot */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         <AdSenseSlot slot="leaderboard" slotId="ads-header-top" />
@@ -120,6 +124,37 @@ export default async function HomePage() {
           <PostCard post={featuredPost} variant="featured" />
         )}
       </section>
+
+      {/* Most Read — server-rendered from real stored view counts.
+          Renders nothing until at least one post has a real view. */}
+      {mostRead.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4" aria-label="Most read articles">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs">
+            <div className="flex items-center space-x-2 text-blue-600 dark:text-blue-400 font-bold text-sm mb-4">
+              <Eye className="w-4 h-4" />
+              <h2 className="uppercase tracking-wider text-xs">Most Read</h2>
+            </div>
+            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {mostRead.map((p, i) => (
+                <li key={p.id}>
+                  <Link href={`/blog/${p.slug}`} className="block group">
+                    <span className="text-lg font-black text-slate-300 dark:text-slate-700 group-hover:text-blue-500 transition font-mono">
+                      0{i + 1}
+                    </span>
+                    <h3 className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition leading-snug line-clamp-2 mt-1">
+                      {p.title}
+                    </h3>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
+                      <Eye className="w-3 h-3" />
+                      {p.view_count === 1 ? '1 view' : `${(p.view_count || 0).toLocaleString()} views`}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {/* 2. Leaderboard/Display Ad directly under the Hero section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">

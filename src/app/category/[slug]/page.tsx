@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Folder, ChevronRight } from 'lucide-react';
 import { getCategoryBySlug, getPosts, getCategories } from '@/lib/db';
 import PostCard from '@/components/blog/PostCard';
+import ViewCountsBatch from '@/components/blog/ViewCountsBatch';
 import AdSenseSlot from '@/components/monetization/AdSenseSlot';
 
 interface CategoryPageProps {
@@ -81,6 +82,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
 
   return (
     <div className="min-h-screen py-6">
+      <ViewCountsBatch />
       {/* Breadcrumb */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4">
         <nav className="flex items-center space-x-2 text-xs text-slate-500">

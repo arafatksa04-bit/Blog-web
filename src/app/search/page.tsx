@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Search, ArrowRight } from 'lucide-react';
 import { getPosts } from '@/lib/db';
 import PostCard from '@/components/blog/PostCard';
+import ViewCountsBatch from '@/components/blog/ViewCountsBatch';
 import AdSenseSlot from '@/components/monetization/AdSenseSlot';
 
 export const dynamic = 'force-dynamic';
@@ -32,6 +33,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
   return (
     <div className="min-h-screen py-8">
+      <ViewCountsBatch />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AdSenseSlot slot="leaderboard" slotId="ads-search-top" />
 

@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { BookOpen, Filter, Search } from 'lucide-react';
 import { getPosts, getCategories } from '@/lib/db';
 import PostCard from '@/components/blog/PostCard';
+import ViewCountsBatch from '@/components/blog/ViewCountsBatch';
 import AdSenseSlot from '@/components/monetization/AdSenseSlot';
 
 // NOTE: this page reads searchParams (category/lang/q/page filters), so it
@@ -22,7 +23,11 @@ export async function generateMetadata({ searchParams }: BlogArchiveProps): Prom
   return {
     title,
     description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      // hreflang is self-referential en + x-default (no Bengali URL exists).
+      languages: { en: canonical, 'x-default': canonical }
+    },
     openGraph: {
       type: 'website',
       url: canonical,
@@ -73,6 +78,7 @@ export default async function BlogPage({ searchParams }: BlogArchiveProps) {
 
   return (
     <div className="min-h-screen py-8">
+      <ViewCountsBatch />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Ad */}
         <AdSenseSlot slot="leaderboard" slotId="ads-blog-top" />

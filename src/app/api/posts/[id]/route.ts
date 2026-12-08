@@ -21,7 +21,8 @@ function sanitizePublicPost(post: any) {
     published_date: post.published_at,
     featured_image: post.featured_image,
     tags: post.tags || [],
-    reading_time: post.reading_time
+    reading_time: post.reading_time,
+    view_count: post.view_count || 0
   };
 }
 

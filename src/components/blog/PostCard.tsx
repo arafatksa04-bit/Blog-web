@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Clock, Eye, Calendar, ArrowRight, Flame, Award } from 'lucide-react';
 import { Post } from '@/types';
 import { optimizedImageUrl } from '@/lib/seo';
+import { formatViewsLabel } from './ViewTracker';
 import { useLanguage } from '@/components/LanguageContext';
 import { Badge } from '@/components/ui/badge';
 
@@ -37,8 +38,8 @@ export default function PostCard({ post, variant = 'standard', headingLevel = 'h
   if (variant === 'featured') {
     return (
       <div className="group relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 shadow-2xl transition hover:border-blue-500/50 flex flex-col lg:flex-row">
-        {/* Image Container */}
-        <div className="relative w-full lg:w-3/5 h-72 sm:h-96 lg:h-auto overflow-hidden bg-slate-950">
+        {/* Image Container — the whole image is a link to the post (tap target). */}
+        <Link href={postUrl} className="relative block w-full lg:w-3/5 h-72 sm:h-96 lg:h-auto overflow-hidden bg-slate-950" aria-label={title}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={optimizedImageUrl(post.featured_image, 1200)}
@@ -63,7 +64,7 @@ export default function PostCard({ post, variant = 'standard', headingLevel = 'h
               </Badge>
             )}
           </div>
-        </div>
+        </Link>
 
         {/* Content Container */}
         <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between lg:w-2/5">
@@ -99,14 +100,13 @@ export default function PostCard({ post, variant = 'standard', headingLevel = 'h
                 <Clock className="w-3.5 h-3.5" />
                 <span>{post.reading_time}</span>
               </span>
-              {/* Views shown only when a real count exists — never a
-                  placeholder (audit F-10: `view_count || 1` invented "1 views"). */}
-              {post.view_count ? (
-                <span className="flex items-center gap-1">
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>{post.view_count}</span>
-                </span>
-              ) : null}
+              {/* Views always shown; "—" when no real count exists yet —
+                  never a placeholder (audit F-10: `view_count || 1` invented
+                  "1 views"). Tagged for the ViewCountsBatch fresh-count fetch. */}
+              <span className="flex items-center gap-1">
+                <Eye className="w-3.5 h-3.5" />
+                <span data-view-slug={post.slug}>{formatViewsLabel(post.view_count)}</span>
+              </span>
             </div>
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function PostCard({ post, variant = 'standard', headingLevel = 'h
   if (variant === 'horizontal') {
     return (
       <div className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col sm:flex-row">
-        <div className="w-full sm:w-52 h-44 sm:h-auto shrink-0 relative overflow-hidden bg-slate-100 dark:bg-slate-800">
+        <Link href={postUrl} className="block w-full sm:w-52 h-44 sm:h-auto shrink-0 relative overflow-hidden bg-slate-100 dark:bg-slate-800" aria-label={title}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={optimizedImageUrl(post.featured_image, 400)}
@@ -127,7 +127,7 @@ export default function PostCard({ post, variant = 'standard', headingLevel = 'h
             width={400}
             height={300}
           />
-        </div>
+        </Link>
         <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
@@ -158,13 +158,11 @@ export default function PostCard({ post, variant = 'standard', headingLevel = 'h
               <Clock className="w-3 h-3" />
               <span>{post.reading_time}</span>
             </span>
-            {/* Views shown only when a real count exists (audit F-10). */}
-            {post.view_count ? (
-              <span className="flex items-center gap-1">
-                <Eye className="w-3 h-3" />
-                <span>{post.view_count === 1 ? '1 view' : `${post.view_count} views`}</span>
-              </span>
-            ) : null}
+            {/* Views always shown; "—" when no real count exists yet (audit F-10). */}
+            <span className="flex items-center gap-1">
+              <Eye className="w-3 h-3" />
+              <span data-view-slug={post.slug}>{formatViewsLabel(post.view_count)}</span>
+            </span>
           </div>
         </div>
       </div>
@@ -175,7 +173,7 @@ export default function PostCard({ post, variant = 'standard', headingLevel = 'h
   return (
     <article className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-400/50 dark:hover:border-blue-500/50 transition duration-300 flex flex-col">
       {/* Image with Tag Overlay */}
-      <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-slate-100 dark:bg-slate-800">
+      <Link href={postUrl} className="relative block w-full h-48 sm:h-52 overflow-hidden bg-slate-100 dark:bg-slate-800" aria-label={title}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={optimizedImageUrl(post.featured_image, 800)}
@@ -205,7 +203,7 @@ export default function PostCard({ post, variant = 'standard', headingLevel = 'h
             Reviews & Deals
           </Badge>
         )}
-      </div>
+      </Link>
 
       {/* Card Content */}
       <div className="p-5 flex-1 flex flex-col justify-between">
@@ -235,15 +233,11 @@ export default function PostCard({ post, variant = 'standard', headingLevel = 'h
         {/* Footer — date already shown in the meta row above; footer shows
             views + the read-more action instead of repeating the date. */}
         <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          {/* Views shown only when a real count exists (audit F-10). */}
-          {post.view_count ? (
-            <div className="flex items-center space-x-1.5 text-xs text-slate-500 dark:text-slate-400">
-              <Eye className="w-3.5 h-3.5 text-slate-500" />
-              <span>{post.view_count === 1 ? '1 view' : `${post.view_count} views`}</span>
-            </div>
-          ) : (
-            <span />
-          )}
+          {/* Views always shown; "—" when no real count exists yet (audit F-10). */}
+          <div className="flex items-center space-x-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <Eye className="w-3.5 h-3.5 text-slate-500" />
+            <span data-view-slug={post.slug}>{formatViewsLabel(post.view_count)}</span>
+          </div>
 
           <Link
             href={postUrl}

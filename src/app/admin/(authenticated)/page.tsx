@@ -13,7 +13,7 @@ import {
   Sparkles,
   ExternalLink
 } from 'lucide-react';
-import { getPosts, getCategories, getSettings } from '@/lib/db';
+import { getPosts, getCategories, getSettings, getTotalViews } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +24,7 @@ export default async function AdminDashboardPage() {
 
   const publishedCount = posts.filter((p) => p.status === 'published').length;
   const draftCount = posts.filter((p) => p.status === 'draft').length;
-  const totalViews = posts.reduce((sum, p) => sum + (p.view_count || 0), 0);
+  const totalViews = await getTotalViews();
 
   const stats = [
     {
@@ -35,9 +35,9 @@ export default async function AdminDashboardPage() {
       color: 'text-blue-400 bg-blue-500/10'
     },
     {
-      title: 'Estimated Pageviews',
+      title: 'Total Post Views',
       value: totalViews.toLocaleString(),
-      sub: 'All time traffic',
+      sub: 'All published posts, all time',
       icon: Eye,
       color: 'text-emerald-400 bg-emerald-500/10'
     },

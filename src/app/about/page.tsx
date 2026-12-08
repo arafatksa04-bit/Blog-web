@@ -6,7 +6,10 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'About | Independent AI & Tech Benchmarks',
   description: 'Learn about ArthoVerse, our mission to deliver empirical AI hardware benchmarks, Google AdSense mastery, and bilingual tech journalism.',
-  alternates: { canonical: 'https://arthoverse.vercel.app/about' }
+  alternates: {
+    canonical: 'https://arthoverse.vercel.app/about',
+    languages: { en: 'https://arthoverse.vercel.app/about', 'x-default': 'https://arthoverse.vercel.app/about' }
+  }
 };
 
 export default function AboutPage() {

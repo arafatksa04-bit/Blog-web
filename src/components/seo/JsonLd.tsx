@@ -136,9 +136,10 @@ export default function JsonLd({ post, siteUrl, contentHtml }: JsonLdProps) {
   // post.content — but stored content is Markdown, so it could NEVER
   // match and FAQPage fired on 0/182 posts (audit F-13). The extractor
   // now runs on the RENDERED HTML (same conversion as the page body),
-  // via extractFaqs() in src/lib/markdown.ts, which handles both stored
+  // via extractFaqs() in src/lib/markdown.ts, which handles the stored
   // formats: "## Frequently Asked Questions" + "**Q?** A" bold pairs
-  // (new posts) and "### Q?" headings + paragraph (flagship post).
+  // (new posts), "### Q?" headings + paragraph (flagship post), and a
+  // bare "<h2>FAQ</h2>" heading + bold pairs (9 legacy news posts).
   // "The Short Answer" is a direct-answer intro, not a Q&A pair, so it
   // is deliberately not treated as FAQ material.
   const faqEntities: any[] = (contentHtml
